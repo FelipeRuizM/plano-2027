@@ -1,0 +1,67 @@
+# PLAN.md: Plano 2027
+
+As fases da seção 8 do brief, em ordem. A spec está no `CLAUDE.md`; as decisões, no
+`DECISIONS.md`.
+
+**Fim de cada fase:** `npm run typecheck && npm run lint && npm test && npm run build` →
+subir o `APP_VERSION` se houver deploy → commit (conventional commits) → relatório com o que
+mudou e a versão → **parar até o "continua"**.
+
+**Status (2026-12-06):** Fase 0 concluída, v0.1 no ar em
+https://feliperuizm.github.io/plano-2027/. Próxima: Fase 1, depois do "continua".
+
+---
+
+- [x] **Antes de tudo:** `CLAUDE.md`, `PLAN.md` e `DECISIONS.md` aprovados
+
+- [x] **Fase 0: repo e esqueleto** (v0.1)
+  - [x] Perguntar se `FelipeRuizM/plano-2027` é público (Pages grátis) ou privado (Pages exige GitHub Pro): público (D-1)
+  - [x] Criar o repo com `gh repo create`
+  - [x] Scaffold da §2 do `CLAUDE.md`: Vite 8 + React 19 + TS ~6, Tailwind v4, fontes, Vitest, oxlint, Prettier, tsconfigs e scripts
+  - [x] Docs no repo: `CLAUDE.md`, `PLAN.md`, `DECISIONS.md`, `README.md` e o brief como `CLAUDE_CODE_PROMPT.md`
+  - [x] `.github/workflows/deploy.yml`
+  - [x] Pages com origem "GitHub Actions"
+  - [x] Publicar a tela "Plano 2027 · v0.1" e validar o base path
+
+- [ ] **Fase 1: conteúdo e lógica**
+  - [ ] `src/data/plan.ts`: todo o conteúdo da seção 9, tipado e transcrito sem mudanças
+  - [ ] `src/lib/dates.ts`
+  - [ ] `src/lib/plan.ts`
+  - [ ] `src/lib/rules.ts`
+  - [ ] `src/lib/storage.ts`
+  - [ ] Testes da seção 5 do brief (no mínimo)
+
+- [ ] **Fase 2: casca e Hoje**
+  - [ ] Tokens e fontes
+  - [ ] Barra de abas e navegação por hash
+  - [ ] Tela Hoje completa
+  - [ ] Checkboxes e peso salvando
+  - [ ] Conferir em 393 × 852 (prints de cada aba)
+
+- [ ] **Fase 3: Semana, Treinos e Dieta**
+  - [ ] Semana
+  - [ ] Treinos
+  - [ ] Dieta
+  - [ ] Prints em 393 × 852
+
+- [ ] **Fase 4: Progresso**
+  - [ ] Topo: média da semana, peso do plano, diferença e sugestão
+  - [ ] Gráfico SVG
+  - [ ] Registro e lista das últimas 14 pesagens
+  - [ ] Backup: copiar, baixar e importar
+  - [ ] Prints em 393 × 852
+
+- [ ] **Fase 5: acabamento** (v1.0)
+  - [ ] PWA: manifest, tags `<meta>` do `index.html`, `icon.svg` e PNGs gerados por script em `scripts/`
+  - [ ] Acessibilidade: labels, foco, contraste
+  - [ ] Lighthouse mobile ≥ 90 em todas as categorias
+  - [ ] Deploy da 1.0
+
+---
+
+## Backlog (não fazer agora)
+
+- [ ] Service worker offline
+- [ ] Importar o CSV do Hevy para mostrar a evolução dos básicos
+- [ ] Sincronizar com o Firebase do `the-data-app-v3`
+- [ ] Lembretes

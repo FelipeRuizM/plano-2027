@@ -1,0 +1,7 @@
+dist
+coverage
+node_modules
+# npm writes this file; reformatting it only creates churn on the next install.
+package-lock.json
+# The original brief stays exactly as it was delivered.
+CLAUDE_CODE_PROMPT.md

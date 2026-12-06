@@ -1,0 +1,2 @@
+# LF everywhere, matching Prettier's endOfLine, also on Windows checkouts.
+* text=auto eol=lf

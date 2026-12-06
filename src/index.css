@@ -1,0 +1,37 @@
+/* Self-hosted IBM Plex, Latin subset only, as in the-data-app-v3: no CDN request,
+   and Latin covers every Portuguese letter. */
+@import '@fontsource/ibm-plex-sans/latin-400.css';
+@import '@fontsource/ibm-plex-sans/latin-500.css';
+@import '@fontsource/ibm-plex-sans/latin-600.css';
+@import '@fontsource/ibm-plex-mono/latin-400.css';
+@import '@fontsource/ibm-plex-mono/latin-500.css';
+
+@import 'tailwindcss';
+
+/* Design tokens from the brief (CLAUDE.md §3). */
+@theme {
+  --color-ground: #0c0c0f; /* the only background; there is no card layer */
+  --color-rule: #1e1e24; /* hairlines, chart grid */
+  --color-ink-3: #4a4a55; /* axes and disabled, never text */
+  --color-ink-2: #7a7a85; /* labels, metadata */
+  --color-ink-1: #b6b6c0; /* body text */
+  --color-ink-0: #f4f4f6; /* headings and big numbers */
+  --color-accent: #ff5b2e; /* the single accent: current phase, active tab, weekly average */
+  --color-accent-dim: #8c2e17;
+  --color-good: #15af53; /* only the "Manter" status */
+
+  --font-sans: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    background: var(--color-ground);
+    color-scheme: dark;
+  }
+
+  body {
+    color: var(--color-ink-1);
+    font-family: var(--font-sans);
+  }
+}
