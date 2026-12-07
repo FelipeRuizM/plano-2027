@@ -1,8 +1,8 @@
 import { useId, useRef, useState } from 'react'
 import type { ChangeEvent } from 'react'
 import { Button } from '../../components/Button'
+import { Fold } from '../../components/Fold'
 import { Label } from '../../components/Label'
-import { Section } from '../../components/Section'
 import { useTwoTaps } from '../../components/useTwoTaps'
 import type { ISODate } from '../../lib/dates'
 import { describeState } from '../../lib/progress'
@@ -84,7 +84,7 @@ export function BackupSection({ today }: { today: ISODate }) {
   }
 
   return (
-    <Section title="Backup">
+    <Fold title="Backup">
       <p>
         No iPhone, o app da tela de início guarda dados separado do Safari: use sempre o
         ícone e faça backup toda semana.
@@ -170,6 +170,6 @@ export function BackupSection({ today }: { today: ISODate }) {
       >
         {notice?.text}
       </p>
-    </Section>
+    </Fold>
   )
 }

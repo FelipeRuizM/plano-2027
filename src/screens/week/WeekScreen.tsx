@@ -2,8 +2,8 @@ import { useState } from 'react'
 import { DeloadNotice } from '../../components/DeloadNotice'
 import { DoneMark } from '../../components/DoneMark'
 import { Label } from '../../components/Label'
+import { Fold } from '../../components/Fold'
 import { BulletList } from '../../components/lists'
-import { Section } from '../../components/Section'
 import { Stepper } from '../../components/Stepper'
 import { sundayChecklist } from '../../data/plan'
 import {
@@ -13,6 +13,7 @@ import {
   formatWeekRange,
   mondayOf,
   relativeWeek,
+  weekdayOf,
   weekOf,
 } from '../../lib/dates'
 import type { ISODate } from '../../lib/dates'
@@ -70,7 +71,7 @@ function DayRow({
 
 /**
  * The Semana tab: Monday to Sunday with ‹ ›, the count of the week, the deload warning
- * and the Sunday checklist as a fixed list (CLAUDE.md §6, D-3, D-39).
+ * and the Sunday checklist as a fixed list, folded (CLAUDE.md §6, D-3, D-39, D-48).
  */
 export function WeekScreen({ today }: { today: ISODate }) {
   const { state } = useStore()
@@ -118,9 +119,14 @@ export function WeekScreen({ today }: { today: ISODate }) {
         ))}
       </ol>
 
-      <Section title={sundayChecklist.title} note={sundayChecklist.note}>
+      {/* Folded, except on the Sunday it is for (D-48). */}
+      <Fold
+        title={sundayChecklist.title}
+        note={sundayChecklist.note}
+        open={weekdayOf(today) === 7}
+      >
         <BulletList items={sundayChecklist.items} />
-      </Section>
+      </Fold>
     </>
   )
 }

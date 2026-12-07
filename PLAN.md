@@ -7,9 +7,9 @@ As fases da seção 8 do brief, em ordem. A spec está no `CLAUDE.md`; as decis�
 subir o `APP_VERSION` se houver deploy → commit (conventional commits) → relatório com o que
 mudou e a versão → **parar até o "continua"**.
 
-**Status (2026-12-06):** Fase 5 concluída, v1.0 no ar em
-https://feliperuizm.github.io/plano-2027/. As fases 4 e 5 vieram num pedido só (D-40). O que
-resta é o backlog.
+**Status (2026-12-07):** v1.1 no ar em https://feliperuizm.github.io/plano-2027/. As fases
+0 a 5 estão concluídas (as fases 4 e 5 vieram num pedido só, D-40); depois da 1.0, o app
+virou "acesso rápido" (D-47, D-48). O que resta é o backlog.
 
 ---
 
@@ -61,6 +61,10 @@ resta é o backlog.
   - [x] Acessibilidade: labels, foco, contraste, título por aba e anúncio das setas (D-46)
   - [x] Lighthouse mobile ≥ 90 em todas as categorias (D-45)
   - [x] Deploy da 1.0
+
+- [x] **Depois da 1.0: acesso rápido** (v1.1)
+  - [x] Dieta: cardápio com as trocas embaixo de cada item; o resto recolhido (D-47)
+  - [x] Hoje, Semana, Treinos e Progresso: o do dia aberto, a referência recolhida (D-48)
 
 ---
 

@@ -1,5 +1,5 @@
+import { Fold } from '../../components/Fold'
 import { BulletList, LabeledList, NumberedList, TermList } from '../../components/lists'
-import { Section } from '../../components/Section'
 import { StackedTable } from '../../components/StackedTable'
 import type { Column } from '../../components/StackedTable'
 import { cardio, sections } from '../../data/plan'
@@ -14,8 +14,8 @@ const RUN_COLUMNS: readonly Column<RunRow>[] = [
 ]
 
 /**
- * 9.6 in full, at the end of the Treinos tab (D-35). The zone 2 text has today's phase
- * minutes; today's run row and run-walk step are marked.
+ * 9.6 in full, folded at the end of the Treinos tab (D-35, D-48). The zone 2 text has
+ * today's phase minutes; today's run row and run-walk step are marked.
  */
 export function CardioSections({ today }: { today: ISODate }) {
   const phase = phaseOf(today)
@@ -24,7 +24,7 @@ export function CardioSections({ today }: { today: ISODate }) {
 
   return (
     <>
-      <Section title={sections.cardio.title}>
+      <Fold title={sections.cardio.title}>
         <p>{cardio.intro}</p>
         <div className="mt-4">
           <TermList
@@ -34,9 +34,9 @@ export function CardioSections({ today }: { today: ISODate }) {
             }))}
           />
         </div>
-      </Section>
+      </Fold>
 
-      <Section title={cardio.runTitle}>
+      <Fold title={cardio.runTitle}>
         <StackedTable
           rows={cardio.run}
           title={(row) => row.label}
@@ -46,9 +46,11 @@ export function CardioSections({ today }: { today: ISODate }) {
         <p className="mt-3">
           {`Quinta acrescenta "${cardio.thursdayAddition}"; sábado, "${cardio.saturdayAddition}"`}
         </p>
-      </Section>
+      </Fold>
 
-      <Section title={cardio.runWalk.title} note={cardio.runWalk.note}>
+      <Fold title={cardio.runWalk.title}>
+        {/* Too long for the row: the note opens with the fold. */}
+        <p className="mb-3 text-sm text-ink-2">{capitalize(cardio.runWalk.note)}</p>
         <NumberedList
           items={cardio.runWalk.steps}
           marked={step?.step ?? null}
@@ -57,15 +59,15 @@ export function CardioSections({ today }: { today: ISODate }) {
         <div className="mt-4">
           <LabeledList items={cardio.runWalk.notes} />
         </div>
-      </Section>
+      </Fold>
 
-      <Section title={cardio.cold.title}>
+      <Fold title={cardio.cold.title}>
         <BulletList items={cardio.cold.items} />
-      </Section>
+      </Fold>
 
-      <Section title={cardio.care.title}>
+      <Fold title={cardio.care.title}>
         <BulletList items={cardio.care.items} />
-      </Section>
+      </Fold>
     </>
   )
 }

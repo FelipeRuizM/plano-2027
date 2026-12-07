@@ -1,6 +1,6 @@
 import { Label } from '../../components/Label'
 import { LabeledList, TermList } from '../../components/lists'
-import { Section } from '../../components/Section'
+import { Fold } from '../../components/Fold'
 import {
   adjustmentRules,
   endOfCut,
@@ -11,7 +11,7 @@ import {
 } from '../../data/plan'
 import type { PlanPoint } from '../../data/plan'
 import { formatShortDate } from '../../lib/dates'
-import { formatPlain } from '../../lib/format'
+import { capitalize, formatPlain } from '../../lib/format'
 
 /** Half of the 9.12 plan points, as the brief splits them in two columns. */
 function PointTable({ points }: { points: readonly PlanPoint[] }) {
@@ -40,22 +40,24 @@ function PointTable({ points }: { points: readonly PlanPoint[] }) {
 }
 
 /**
- * 9.12 and "Como medir" of 9.13, in the order of the brief's section 6 (D-41). The
- * Sunday checklist is on the Semana tab (D-3).
+ * 9.12 and "Como medir" of 9.13, in the order of the brief's section 6 (D-41), folded
+ * (D-48). The Sunday checklist is on the Semana tab (D-3).
  */
 export function PlanSections() {
   const half = Math.ceil(planWeights.points.length / 2)
   return (
     <>
-      <Section title={planWeights.title} note={planWeights.note}>
+      <Fold title={planWeights.title} note={planWeights.note}>
         <div className="grid grid-cols-2 gap-6">
           <PointTable points={planWeights.points.slice(0, half)} />
           <PointTable points={planWeights.points.slice(half)} />
         </div>
         <p className="mt-4 text-sm">{planWeights.footnote}</p>
-      </Section>
+      </Fold>
 
-      <Section title={adjustmentRules.title} note={adjustmentRules.note}>
+      <Fold title={adjustmentRules.title}>
+        {/* Too long for the row: the note opens with the fold. */}
+        <p className="mb-3 text-sm text-ink-2">{capitalize(adjustmentRules.note)}</p>
         <TermList
           rows={adjustmentRules.rows.map((row) => ({
             term: row.situation,
@@ -66,19 +68,19 @@ export function PlanSections() {
           <span className="font-medium text-ink-0">{endOfCut.label}</span>{' '}
           {endOfCut.text}
         </p>
-      </Section>
+      </Fold>
 
-      <Section title={keyDates.title}>
+      <Fold title={keyDates.title}>
         <LabeledList items={keyDates.items} />
-      </Section>
+      </Fold>
 
-      <Section title={goals.title}>
+      <Fold title={goals.title}>
         <LabeledList items={goals.items} />
-      </Section>
+      </Fold>
 
-      <Section title={howToMeasure.title}>
+      <Fold title={howToMeasure.title}>
         <LabeledList items={howToMeasure.items} />
-      </Section>
+      </Fold>
     </>
   )
 }

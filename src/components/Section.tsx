@@ -5,28 +5,21 @@ import { Label } from './Label'
 
 /**
  * A block of a screen: a hairline on top, its label, the brief's note if it has one, and
- * its content. No cards (CLAUDE.md §3). A section with an `id` can be the target of a
- * link on the same tab (D-36): it takes the focus and stops below the status bar.
+ * its content. No cards (CLAUDE.md §3). What isn't used every day goes in a `Fold`
+ * instead (D-47).
  */
 export function Section({
   title,
   note = null,
-  id,
   children,
 }: {
   title: string
   note?: string | null
-  id?: string
   children: ReactNode
 }) {
   const headingId = useId()
   return (
-    <section
-      id={id}
-      tabIndex={id === undefined ? undefined : -1}
-      aria-labelledby={headingId}
-      className="scroll-mt-[calc(env(safe-area-inset-top)_+_1rem)] border-t border-rule pt-4 pb-6"
-    >
+    <section aria-labelledby={headingId} className="border-t border-rule pt-4 pb-6">
       <Label as="h2" id={headingId} className="block">
         {title}
       </Label>

@@ -254,3 +254,46 @@ página diz a aba aberta ("Semana · Plano 2027"); as setas ‹ › anunciam o d
 para leitores de tela; o ‹ Hoje › é um grupo, não mais um `nav`.** No `index.html`, o
 `mobile-web-app-capable` vai junto do `apple-mobile-web-app-capable`, que o Chrome dá como
 obsoleto sozinho.
+
+## 2026-12-07: acesso rápido (v1.1)
+
+O dono pediu: "vamos dar uma limpada na tela de dieta. eu quero que o menu e suas
+substituicoes sejam a principal informacao a ser mostrada. o app todo tem que sentir como se
+fosse um acesso rapido as informacoes que eu necessito". As escolhas em negrito de D-47 e a
+de aplicar em todas as abas são respostas dele; os detalhes de D-48 são leituras feitas sem
+parar para perguntar e valem até o dono objetar. Nada do conteúdo da seção 9 mudou: só onde
+cada parte aparece. D-47 e D-48 substituem a ordem de D-37 (Dieta e Treinos) e a de D-41
+(Progresso).
+
+D-47: Na aba Dieta, onde ficam as trocas da 9.9, e o que fazer com o resto da aba? · trocas
+embaixo de cada item / num bloco logo após o cardápio; o resto aberto abaixo do cardápio /
+recolhido · **trocas embaixo de cada item, e o resto recolhido, abrindo num toque.** Cada
+linha da 9.9 vai sob o item da 9.7 que ela substitui (`src/lib/diet.ts`, testado): frango e
+ketchup (Molhos) no jantar; carne moída, arroz e brócolis no almoço. A linha mostra o "Pode
+usar" sem mudança, depois do rótulo "Troca"; a tabela "Trocas pra não enjoar" deixa de
+existir à parte, porque todo o seu conteúdo está no cardápio. O hambúrguer da 9.11 ("no
+lugar do jantar de frango") vira uma dobra no fim do jantar. Ordem da aba: metas da fase (só
+calorias e proteína, mais o "Cardápio" da fase); o cardápio; os blocos da 9.8, abertos
+porque mudam o cardápio conforme a fase, com a linha da fase atual no acento; e recolhidos
+a tabela "Dieta e ritmo" (onde ficam gordura, carboidrato e ritmo), meus ingredientes, meal
+prep, comer fora, suplementos, sono e regras práticas. O link "Meus ingredientes" do almoço
+(D-36) abre a dobra antes de levar até ela.
+
+D-48: Como levar o mesmo "acesso rápido" às outras abas? · só a Dieta agora / Dieta e Treinos
+/ **todas as abas agora**. A regra: o que se usa no dia fica aberto no topo; a referência vai
+para dobras (`Fold`, um `<details>` nativo, numa linha de pelo menos 44 px com "+" e "−"), e
+uma dobra abre sozinha no dia em que é usada: meal prep no domingo e na quarta, o checklist
+no domingo. Uma nota longa demais para a linha (corre-anda, regras de ajuste) aparece ao
+abrir. Por aba:
+
+- **Hoje:** igual, mas café, almoço e jantar ganham um "+" à direita, que mostra os itens e as
+  trocas ali mesmo (o lanche já mostra as opções). Ali o "(veja Meus ingredientes)" fica sem
+  link, porque a seção está em outra aba.
+- **Semana:** igual; o checklist de domingo vira dobra, aberta no domingo.
+- **Treinos:** os 5 treinos no topo, cada um uma dobra com o dia da 9.3, o nome e o
+  principal; o de hoje marcado no acento ("Terça · hoje"), mas fechado, porque o Hoje já o
+  mostra. Depois, recolhidos e nesta ordem, o que se usa na academia primeiro: progressão,
+  cargas de partida, como fazer as séries, semanas leves, cotovelos e lombar, semana
+  apertada, semana padrão, "Treino e cardio" e as partes da 9.6.
+- **Progresso:** esta semana, o gráfico e o registro ficam abertos; recolhidos, as últimas
+  pesagens, o backup (que é semanal, por isso antes da 9.12) e as partes da 9.12 e da 9.13.

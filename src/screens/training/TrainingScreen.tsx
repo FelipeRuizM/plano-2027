@@ -1,4 +1,5 @@
 import { ExerciseList } from '../../components/ExerciseList'
+import { Fold } from '../../components/Fold'
 import { Label } from '../../components/Label'
 import { BulletList, LabeledList } from '../../components/lists'
 import { Section } from '../../components/Section'
@@ -16,11 +17,11 @@ import {
   workoutNotes,
   workouts,
 } from '../../data/plan'
-import type { Phase } from '../../data/plan'
+import type { Phase, Workout } from '../../data/plan'
 import { formatShortRange } from '../../lib/dates'
 import type { ISODate } from '../../lib/dates'
 import { phaseDates, workoutAbout } from '../../lib/day'
-import { deloadOf, phaseOf, workoutById } from '../../lib/plan'
+import { deloadOf, phaseOf, scheduleOf, workoutById } from '../../lib/plan'
 import { CardioSections } from './CardioSections'
 
 /** The 9.1 "Treino e cardio" columns (D-35). */
@@ -132,9 +133,34 @@ function DeloadList({ today }: { today: ISODate }) {
   )
 }
 
+/** A workout of 9.4 as a fold: its day of 9.3, name and main lift; today's is marked. */
+function WorkoutFold({ workout, today }: { workout: Workout; today: ISODate }) {
+  const day = week.find((row) => row.workout === workout.id)?.day ?? ''
+  const isToday = scheduleOf(today).workout?.id === workout.id
+  return (
+    <Fold
+      head={
+        <span className="min-w-0" aria-current={isToday ? 'date' : undefined}>
+          <Label tone={isToday ? 'accent' : 'muted'} className="block">
+            {day}
+            {isToday && ' · hoje'}
+          </Label>
+          <span className="mt-0.5 block text-lg font-medium text-ink-0">
+            {workout.name}
+          </span>
+          <span className="block text-sm text-ink-2">{workoutAbout(workout)}</span>
+        </span>
+      }
+    >
+      <ExerciseList exercises={workout.exercises} />
+    </Fold>
+  )
+}
+
 /**
- * The Treinos tab: the 9.1 "Treino e cardio" table, then 9.3 to 9.5 in the order of the
- * brief's section 6, and 9.6 at the end (CLAUDE.md §6, D-35, D-37).
+ * The Treinos tab, built for a quick look (D-48): the 5 workouts, each one tap away and
+ * today's marked, then the rest of 9.1 and 9.3 to 9.6 folded. The order of the folds
+ * puts what is used at the gym first, in place of the order of D-37.
  */
 export function TrainingScreen({ today }: { today: ISODate }) {
   const phase = phaseOf(today)
@@ -143,7 +169,49 @@ export function TrainingScreen({ today }: { today: ISODate }) {
     <>
       <TabHeader title="Treinos" today={today} />
 
-      <Section title={phaseTables.training}>
+      <Section title="Os 5 treinos" note={sections.workouts.note}>
+        <p className="text-sm text-ink-2">{workoutNotes.intro}</p>
+        <div className="mt-3 border-b border-rule">
+          {workouts.map((workout) => (
+            <WorkoutFold key={workout.id} workout={workout} today={today} />
+          ))}
+        </div>
+        <p className="mt-3 text-sm text-ink-2">{workoutNotes.outro}</p>
+      </Section>
+
+      <Fold title={execution.progression.title}>
+        <LabeledList items={execution.progression.items} />
+      </Fold>
+
+      <Fold title={execution.loads.title}>
+        <LoadsTable />
+        <p className="mt-3">{execution.loads.note}</p>
+      </Fold>
+
+      <Fold title={execution.sets.title}>
+        <LabeledList items={execution.sets.items} />
+      </Fold>
+
+      <Fold title={sections.deloads.title} note={sections.deloads.note}>
+        <p>{deloadRule}</p>
+        <div className="mt-3">
+          <DeloadList today={today} />
+        </div>
+      </Fold>
+
+      <Fold title={execution.joints.title}>
+        <BulletList items={execution.joints.items} />
+      </Fold>
+
+      <Fold title={execution.tightWeek.title}>
+        <BulletList items={execution.tightWeek.items} />
+      </Fold>
+
+      <Fold title={sections.week.title}>
+        <WeekTable />
+      </Fold>
+
+      <Fold title={phaseTables.training}>
         <StackedTable
           rows={phases}
           title={(row) => row.name}
@@ -151,53 +219,7 @@ export function TrainingScreen({ today }: { today: ISODate }) {
           columns={TRAINING_COLUMNS}
           isCurrent={(row) => row.id === phase.id}
         />
-      </Section>
-
-      <Section title={sections.week.title}>
-        <WeekTable />
-      </Section>
-
-      <Section title={execution.sets.title}>
-        <LabeledList items={execution.sets.items} />
-      </Section>
-
-      <Section title="Os 5 treinos" note={sections.workouts.note}>
-        <p>{workoutNotes.intro}</p>
-        {workouts.map((workout) => (
-          <article key={workout.id} className="mt-6">
-            <h3 className="text-xl font-medium text-ink-0">{workout.name}</h3>
-            <p className="text-sm text-ink-2">{workoutAbout(workout)}</p>
-            <div className="mt-3">
-              <ExerciseList exercises={workout.exercises} />
-            </div>
-          </article>
-        ))}
-        <p className="mt-4">{workoutNotes.outro}</p>
-      </Section>
-
-      <Section title={execution.loads.title}>
-        <LoadsTable />
-        <p className="mt-3">{execution.loads.note}</p>
-      </Section>
-
-      <Section title={execution.progression.title}>
-        <LabeledList items={execution.progression.items} />
-      </Section>
-
-      <Section title={sections.deloads.title} note={sections.deloads.note}>
-        <p>{deloadRule}</p>
-        <div className="mt-3">
-          <DeloadList today={today} />
-        </div>
-      </Section>
-
-      <Section title={execution.joints.title}>
-        <BulletList items={execution.joints.items} />
-      </Section>
-
-      <Section title={execution.tightWeek.title}>
-        <BulletList items={execution.tightWeek.items} />
-      </Section>
+      </Fold>
 
       <CardioSections today={today} />
     </>

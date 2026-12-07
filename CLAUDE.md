@@ -46,6 +46,9 @@ ficam no aparelho.
 **Critério de sucesso:** abrir o app e, em 3 segundos, saber o treino, o cardio e a comida do
 dia; registrar o peso da manhã com 2 toques.
 
+**Acesso rápido (D-47, D-48):** em toda aba, o que se usa no dia fica aberto no topo e a
+referência fica recolhida, a um toque. Uma dobra abre sozinha no dia em que é usada.
+
 ---
 
 ## 2. Stack
@@ -122,7 +125,9 @@ saturado, sem cards, separação só por linhas finas.
 - De 360 px ao desktop, numa coluna central de até ~560 px. Nada de rolagem lateral.
 - Com `prefers-reduced-motion`, nenhuma animação.
 - **Peças prontas** (`src/components/`): `Label` (o rótulo), `Section` (linha fina, rótulo,
-  nota opcional e conteúdo; com `id`, é destino de link), `Checkbox` (linha de 44 px; marcado
+  nota opcional e conteúdo), `Fold` (a dobra: um `<details>` numa linha fina com "+" e "−";
+  com `id`, é destino de link; com `open`, abre sozinha; D-48), `MealDetails` (os itens de
+  uma refeição com a troca embaixo de cada um, D-47), `Checkbox` (linha de 44 px; marcado
   em ink-0, não no acento), `DoneMark` (o "feito" da aba Semana, também em ink-0), `TabBar`,
   `TabHeader` (título e linha da fase), `Stepper` (‹ Hoje ›), `DeloadNotice`, `Goal` (meta em
   número grande), `StackedTable` (tabela em que cada linha vira um bloco), as listas de
@@ -132,7 +137,7 @@ saturado, sem cards, separação só por linhas finas.
   `text-fig` (o número grande) estão no `@theme`. Além da fase, da aba ativa e da média
   semanal, o acento marca o foco, o botão principal (como no `the-data-app-v3`), os avisos e
   o que vale agora nas abas Dieta e Treinos (fase, semana leve, período da corrida, etapa do
-  corre-anda). Uma seção que recebe o foco por um link não ganha o contorno do foco.
+  corre-anda). Um link para uma dobra (D-36) abre a dobra e põe o foco na linha dela.
 
 ---
 
@@ -263,7 +268,8 @@ Detalhes na seção 6 do brief. Resumo:
   - **Cardio:** `cardioOf(date)` + checkbox "Cardio feito", só terça, quinta e sábado (D-17).
   - **Comida:** metas da fase em números grandes (kcal e proteína; na Preparação, os textos
     da 9.1, D-15); o "Cardápio" da fase (9.1); as 4 refeições como checkboxes com o
-    cabeçalho da 9.7 como resumo (D-31); o lanche mostra as opções. Na Manutenção, no Bulk e
+    cabeçalho da 9.7 como resumo (D-31); o lanche mostra as opções, e o "+" à direita de
+    café, almoço e jantar mostra os itens com as trocas (D-48). Na Manutenção, no Bulk e
     nas Festas, os blocos a somar (D-32). Domingo e quarta: "Dia de meal prep".
   - **Passos:** meta da fase + checkbox "Meta de passos batida".
   - **Peso:** input `inputmode="decimal"` que aceita vírgula, e salvar; mostra o valor do
@@ -274,16 +280,21 @@ Detalhes na seção 6 do brief. Resumo:
   cardio resumido, meal prep; hoje no acento; treinos e cardios feitos marcados. Contagem
   "Treinos 3/5 · Cardio 2/3": treinos feitos nos 5 dias de treino da 9.3 e cardios feitos nas
   3 sessões, com total 5 em toda fase (D-39); aviso de semana leve; no fim, o checklist de
-  domingo (9.13) como lista fixa, sem marcação (D-3).
-- **Dieta** (`#dieta`): metas da fase atual em destaque; a tabela "Dieta e ritmo" da 9.1 com
-  as 5 fases, uma por bloco, e a atual marcada (D-38); seções 9.7 a 9.11 na ordem da seção 6
-  do brief (D-37). O "(veja Meus ingredientes)" do almoço leva à seção (D-36).
-- **Treinos** (`#treinos`): no topo, a tabela "Treino e cardio" da 9.1 com a fase atual
-  marcada (D-35); depois as seções 9.3 a 9.5 na ordem da seção 6 do brief (D-37): a semana
-  (dia → treino → principal), como fazer as séries, os 5 treinos, cargas de partida,
-  progressão, semanas leves com as datas (a atual marcada), cotovelos e lombar, semana
-  apertada; no fim, a 9.6 inteira (D-35), com os minutos de zona 2 da fase atual e o período
-  da corrida e a etapa do corre-anda atuais marcados.
+  domingo (9.13) como lista fixa, sem marcação (D-3), numa dobra aberta só no domingo
+  (D-48).
+- **Dieta** (`#dieta`), na ordem de D-47: calorias e proteína da fase e o "Cardápio" dela; o
+  cardápio da 9.7 com a troca da 9.9 embaixo de cada item que tem uma (`src/lib/diet.ts`) e o
+  hambúrguer da 9.11 como dobra no fim do jantar; os blocos da 9.8, com a linha da fase atual
+  marcada. Recolhidos: a tabela "Dieta e ritmo" da 9.1 com as 5 fases e a atual marcada
+  (D-38), meus ingredientes, meal prep (aberto no domingo e na quarta), comer fora,
+  suplementos, sono e regras práticas. O "(veja Meus ingredientes)" do almoço abre a dobra e
+  leva até ela (D-36).
+- **Treinos** (`#treinos`), na ordem de D-48: os 5 treinos, cada um uma dobra com o dia da
+  9.3, o nome e o principal, o de hoje marcado; depois, recolhidos, progressão, cargas de
+  partida, como fazer as séries, semanas leves com as datas (a atual marcada), cotovelos e
+  lombar, semana apertada, a semana (dia → treino → principal), a tabela "Treino e cardio"
+  da 9.1 com a fase atual marcada (D-35) e as partes da 9.6 (D-35), com os minutos de zona 2
+  da fase atual e o período da corrida e a etapa do corre-anda atuais marcados.
 - **Progresso** (`#progresso`):
   - Topo: média da semana atual (número grande, com a contagem de pesagens, D-19), peso do
     plano para a semana e a diferença, e a `suggestion()` (ok = good, adjust = accent,
@@ -295,8 +306,9 @@ Detalhes na seção 6 do brief. Resumo:
     "Registre seu primeiro peso". A média fica no meio da semana (D-42). A geometria sai de
     `lib/chart.ts`, pura e testada.
   - Registrar: data (padrão hoje, nunca depois), peso e cintura opcional (em branco mantém a
-    do dia, D-43); últimas 14 pesagens com apagar (confirmação em dois toques).
-  - Seções 9.12 e 9.13, backup (§4) e a versão do app no rodapé.
+    do dia, D-43); últimas 14 pesagens com apagar (confirmação em dois toques), numa dobra.
+  - Recolhidos (D-48): as últimas pesagens, o backup (§4) e as partes da 9.12 e da 9.13. A
+    versão do app no rodapé.
 
 ---
 
@@ -327,6 +339,7 @@ Detalhes na seção 6 do brief. Resumo:
 | `src/lib/rules.ts`             | Médias semanais e sugestão de ajuste                                    |
 | `src/lib/progress.ts`          | Resumo da semana, últimas pesagens, o que um backup contém              |
 | `src/lib/chart.ts`             | Geometria do gráfico do Progresso                                       |
+| `src/lib/diet.ts`              | Onde cada troca da 9.9 entra no cardápio; a linha da 9.8 de cada fase   |
 | `src/lib/storage.ts`           | Única porta para o `localStorage`                                       |
 | `src/lib/format.ts`            | Números em pt-BR (D-27); ler o peso digitado                            |
 | `src/lib/day.ts`               | Textos montados: linha da fase, aquecimento, notas, blocos, datas       |

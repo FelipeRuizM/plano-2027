@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Button } from '../../components/Button'
-import { Section } from '../../components/Section'
+import { Fold } from '../../components/Fold'
 import { useTwoTaps } from '../../components/useTwoTaps'
 import { formatDayLabel } from '../../lib/dates'
 import type { ISODate } from '../../lib/dates'
@@ -17,7 +17,7 @@ export function RecentSection({ today }: { today: ISODate }) {
   const recent = recentWeighIns(state.weighIns)
 
   return (
-    <Section title="Últimas pesagens" note={`as ${RECENT_COUNT} mais recentes`}>
+    <Fold title="Últimas pesagens" note={`as ${RECENT_COUNT} mais recentes`}>
       {recent.length === 0 ? (
         <p>Nenhuma pesagem ainda.</p>
       ) : (
@@ -69,6 +69,6 @@ export function RecentSection({ today }: { today: ISODate }) {
       <p aria-live="polite" className="mt-2 min-h-5 text-sm text-ink-2">
         {armed !== null ? 'Toque em Confirmar para apagar.' : notice}
       </p>
-    </Section>
+    </Fold>
   )
 }
