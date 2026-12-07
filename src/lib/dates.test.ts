@@ -6,8 +6,10 @@ import {
   formatShortDate,
   isISODate,
   localTimestamp,
+  msUntilNextDay,
   mondayOf,
   pick,
+  relativeDay,
   toISODate,
   today,
   weekdayOf,
@@ -112,5 +114,26 @@ describe('pick', () => {
   it('throws on a missing slot', () => {
     expect(pick(['a'], 0)).toBe('a')
     expect(() => pick(['a'], 1)).toThrow(RangeError)
+  })
+})
+
+describe('msUntilNextDay', () => {
+  it('counts to the next local midnight', () => {
+    expect(msUntilNextDay(new Date(2027, 0, 4, 23, 59))).toBe(60_000)
+    expect(msUntilNextDay(new Date(2027, 0, 4, 0, 0))).toBe(86_400_000)
+  })
+
+  it('knows the day daylight saving starts has 23 hours', () => {
+    expect(msUntilNextDay(new Date(2027, 2, 14, 0, 0))).toBe(23 * 3_600_000)
+  })
+})
+
+describe('relativeDay', () => {
+  it('names the day from today', () => {
+    expect(relativeDay('2026-12-06', '2026-12-06')).toBe('Hoje')
+    expect(relativeDay('2026-12-05', '2026-12-06')).toBe('Ontem')
+    expect(relativeDay('2026-12-07', '2026-12-06')).toBe('Amanhã')
+    expect(relativeDay('2026-12-01', '2026-12-06')).toBe('Há 5 dias')
+    expect(relativeDay('2027-01-04', '2026-12-06')).toBe('Daqui a 29 dias')
   })
 })

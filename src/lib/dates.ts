@@ -120,3 +120,18 @@ export function localTimestamp(now: Date = new Date()): string {
   const time = `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`
   return `${toISODate(now)}T${time}${sign}${pad(Math.floor(minutes / 60))}:${pad(minutes % 60)}`
 }
+
+/** Milliseconds from `now` to the next local midnight. */
+export function msUntilNextDay(now: Date): number {
+  const midnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1)
+  return midnight.getTime() - now.getTime()
+}
+
+/** Where a date sits from today: "Hoje", "Ontem", "Amanhã", "Há 3 dias", "Daqui a 3 dias". */
+export function relativeDay(date: ISODate, today: ISODate): string {
+  const days = diffDays(today, date)
+  if (days === 0) return 'Hoje'
+  if (days === -1) return 'Ontem'
+  if (days === 1) return 'Amanhã'
+  return days < 0 ? `Há ${-days} dias` : `Daqui a ${days} dias`
+}

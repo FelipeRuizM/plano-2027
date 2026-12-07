@@ -376,6 +376,13 @@ export const workouts: readonly Workout[] = [
 
 // 9.5 Execução, cargas e cuidados ----------------------------------------------------------
 
+export type ExecutionItemId = 'warmup' | 'feeder' | 'work' | 'exception' | 'mcgill'
+
+/** An item of "Como fazer as séries"; the id lets the Hoje tab pick the day's warm-up. */
+export interface ExecutionItem extends Labeled {
+  id: ExecutionItemId
+}
+
 export interface StartingLoad {
   exercise: string
   best: string
@@ -387,27 +394,32 @@ export const execution = {
     title: 'Como fazer as séries',
     items: [
       {
+        id: 'warmup',
         label: 'Aquecimento:',
         text: '5 min de esteira leve + 2–3 séries subindo a carga no principal (ex.: 50% × 8, 70% × 4, 85% × 2).',
       },
       {
+        id: 'feeder',
         label: 'Feeder:',
         text: '1 série leve de 6–8 reps antes das séries de trabalho de cada exercício seguinte.',
       },
       {
+        id: 'work',
         label: 'Trabalho:',
         text: 'até a falha ou 1 rep antes em máquinas, cabos e halteres.',
       },
       {
+        id: 'exception',
         label: 'Exceção:',
         text: 'supinos, agachamento e stiff param com 1–2 reps sobrando, pra poupar cotovelos e lombar.',
       },
       {
+        id: 'mcgill',
         label: 'Quarta e sexta:',
         text: 'antes do principal, 1–2 voltas do "big 3" do McGill: curl-up, prancha lateral (10 s cada lado) e bird dog.',
       },
     ],
-  } satisfies TitledList<Labeled>,
+  } satisfies TitledList<ExecutionItem>,
   loads: {
     title: 'Cargas de partida (lb)',
     rows: [

@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest'
-import { formatChange, formatDecimal, formatKg } from './format'
+import {
+  formatChange,
+  formatDecimal,
+  formatKg,
+  parseDecimal,
+  splitAmount,
+} from './format'
 
 const MINUS = '−'
 
@@ -22,5 +28,51 @@ describe('pt-BR numbers', () => {
   it('signs positive numbers only when asked', () => {
     expect(formatDecimal(3, 0)).toBe('3')
     expect(formatDecimal(-3, 0)).toBe(`${MINUS}3`)
+  })
+})
+
+describe('parseDecimal', () => {
+  it('reads a comma or a point', () => {
+    expect(parseDecimal('77,4')).toBe(77.4)
+    expect(parseDecimal('77.4')).toBe(77.4)
+    expect(parseDecimal(' 78 ')).toBe(78)
+    expect(parseDecimal('77,')).toBe(77)
+    expect(parseDecimal('77,45')).toBe(77.45)
+  })
+
+  it('rejects anything else', () => {
+    for (const text of ['', ',5', '77,4,1', '1.077,4', '-77', '77 kg', 'abc']) {
+      expect(parseDecimal(text)).toBeNull()
+    }
+  })
+})
+
+describe('splitAmount', () => {
+  it('splits the figure, the unit and the rest of a 9.1 goal', () => {
+    expect(splitAmount('2.200 kcal')).toEqual({
+      value: '2.200',
+      unit: 'kcal',
+      note: null,
+    })
+    expect(splitAmount('~2.750 kcal (manutenção + 250)')).toEqual({
+      value: '~2.750',
+      unit: 'kcal',
+      note: '(manutenção + 250)',
+    })
+    expect(splitAmount('160 g ou mais')).toEqual({
+      value: '160',
+      unit: 'g',
+      note: 'ou mais',
+    })
+  })
+
+  it('reads the steps goal in thousands', () => {
+    expect(splitAmount('8–10 mil')).toEqual({ value: '8–10', unit: 'mil', note: null })
+    expect(splitAmount('7 mil')).toEqual({ value: '7', unit: 'mil', note: null })
+  })
+
+  it('leaves sentences alone (D-15)', () => {
+    expect(splitAmount('Como hoje, registrando tudo')).toBeNull()
+    expect(splitAmount('Subir aos poucos até 180 g')).toBeNull()
   })
 })

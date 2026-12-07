@@ -20,18 +20,75 @@
   --color-accent-dim: #8c2e17;
   --color-good: #15af53; /* only the "Manter" status */
 
-  --font-sans: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'IBM Plex Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  /* Labels are small, dim and letter-spaced; figures are large and bright. */
+  --text-label: 0.6875rem; /* 11px */
+  --text-label--line-height: 1rem;
+  /* Fluid, so "~2.750 kcal" fits half the column at 360px. */
+  --text-fig: clamp(1.75rem, 8vw, 2.5rem);
+  --text-fig--line-height: 1;
+
+  /* Nothing rounder than 4px exists (CLAUDE.md §3). */
+  --radius-*: initial;
+  --radius-sm: 2px;
+  --radius-md: 4px;
 }
 
 @layer base {
   html {
     background: var(--color-ground);
     color-scheme: dark;
+    -webkit-text-size-adjust: 100%;
   }
 
   body {
     color: var(--color-ink-1);
     font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* Every mono figure aligns on its digits. */
+.font-mono {
+  font-variant-numeric: tabular-nums;
+}
+
+/* iOS Safari zooms into a focused field under 16px. Unlayered, so no utility can
+   shrink one (CLAUDE.md §3). */
+input,
+select,
+textarea {
+  font-size: 1rem;
+}
+
+/* A visible focus, always in the accent (CLAUDE.md §3). */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* sr-only clips with overflow: hidden, which can still widen the scrollable area;
+   clip takes it out of the page's overflow. */
+.sr-only {
+  overflow: clip;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: var(--color-ground);
+}
+
+/* No animation at all under reduced motion (CLAUDE.md §3). */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
   }
 }

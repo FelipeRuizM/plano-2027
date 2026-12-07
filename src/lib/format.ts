@@ -21,3 +21,28 @@ export function formatKg(kg: number): string {
 export function formatChange(kg: number): string {
   return formatDecimal(kg, 2, true)
 }
+
+/** A number typed with a comma or a point, like "77,4" or "77.4"; null if it isn't one. */
+export function parseDecimal(text: string): number | null {
+  const match = /^(\d+)(?:[.,](\d*))?$/.exec(text.trim())
+  if (!match) return null
+  return Number(`${match[1]}.${match[2] || '0'}`)
+}
+
+export interface Amount {
+  value: string
+  unit: string
+  note: string | null
+}
+
+/**
+ * Splits a 9.1 goal into the figure to show big, its unit and the rest:
+ * "8–10 mil" → "8–10", "mil";
+ * "~2.750 kcal (manutenção + 250)" → "~2.750", "kcal", "(manutenção + 250)". Null when
+ * the goal is a sentence, as in the Preparação (D-15).
+ */
+export function splitAmount(text: string): Amount | null {
+  const match = /^(~?\d[\d.–]*) (kcal|g|mil)(?: (.+))?$/.exec(text)
+  if (!match) return null
+  return { value: match[1] ?? '', unit: match[2] ?? '', note: match[3] ?? null }
+}

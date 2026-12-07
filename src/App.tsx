@@ -1,13 +1,36 @@
-import { APP_VERSION } from './version'
+import { useEffect } from 'react'
+import { StorageNotice } from './components/StorageNotice'
+import { TabBar } from './components/TabBar'
+import { ComingSoon } from './screens/ComingSoon'
+import { ProgressScreen } from './screens/ProgressScreen'
+import { TodayScreen } from './screens/today/TodayScreen'
+import { StoreProvider } from './state/StoreProvider'
+import { useTab } from './state/useTab'
+import { useToday } from './state/useToday'
 
-// Phase 0 placeholder: proves the deploy, the /plano-2027/ base path and that both
-// font families load from it.
+/** The shell: one centered column, the tab in the hash and the tab bar (CLAUDE.md §3). */
 export function App() {
+  const tab = useTab()
+  const today = useToday()
+
+  // Every tab opens at its top.
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [tab])
+
   return (
-    <main className="grid min-h-dvh place-items-center">
-      <h1 className="text-2xl font-medium text-ink-0">
-        Plano 2027 · <span className="font-mono">v{APP_VERSION}</span>
-      </h1>
-    </main>
+    <StoreProvider>
+      <div className="mx-auto max-w-[560px] px-5 pt-[calc(env(safe-area-inset-top)_+_1rem)] pb-[calc(env(safe-area-inset-bottom)_+_5.5rem)]">
+        <StorageNotice />
+        <main>
+          {tab === 'hoje' && <TodayScreen today={today} />}
+          {tab === 'semana' && <ComingSoon title="Semana" />}
+          {tab === 'dieta' && <ComingSoon title="Dieta" />}
+          {tab === 'treinos' && <ComingSoon title="Treinos" />}
+          {tab === 'progresso' && <ProgressScreen />}
+        </main>
+      </div>
+      <TabBar active={tab} />
+    </StoreProvider>
   )
 }

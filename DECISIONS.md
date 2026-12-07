@@ -153,3 +153,28 @@ do 14º dia (a §5 do brief ao pé da letra) / não (a 9.12: "não reaja a elas"
 partir de 18 jan.** Ao pé da letra, em 18 e 19/01 o app compararia a semana 1 com a 2, que é
 perda de água, e poderia pedir "+150 kcal". O primeiro caso de teste do brief começa
 justamente em 18/01. Até haver duas semanas válidas, a sugestão é "Juntando dados".
+
+## 2026-12-06: Fase 2
+
+D-31 a D-34 são leituras da seção 6 do brief feitas na tela Hoje e valem até o dono objetar.
+
+D-31: O que é "o resumo de cada uma" das refeições na aba Hoje? · os itens da 9.7 / o
+cabeçalho de cada refeição na 9.7 · **o cabeçalho** ("5 min, sem fogão · ~510 kcal · 45 g de
+proteína"), para a comida do dia caber numa olhada; os itens ficam na aba Dieta. O lanche, cujo
+cabeçalho é só "escolha 1", mostra as opções, como pede o brief.
+
+D-32: O que é "uma linha com os blocos a somar" na Manutenção, no Bulk e nas Festas? · o texto
+"Cardápio" da 9.1 / os blocos da 9.8 · **os dois. O "Cardápio" da fase (9.1) aparece em toda
+fase, acima das refeições ("Cardápio base", "Base + bloco A", "Testar o cardápio do corte em
+alguns dias"). Na Manutenção, no Bulk e nas Festas vêm também os blocos da fase, como na 9.8 (A;
+A, B e C), cada um com o que é e as kcal.**
+
+D-33: O que entra no "aquecimento do dia"? · só o "Aquecimento" da 9.5 / todos os itens de "Como
+fazer as séries" · **o "Aquecimento" em todo dia de treino e o "Quarta e sexta" (o big 3 do
+McGill) na quarta e na sexta.** Feeder, trabalho e exceção ficam na aba Treinos.
+
+D-34: Que nota acompanha as séries na Preparação e na semana leve (D-16)? · **Preparação: o
+texto "Treino" da fase na 9.1 ("3–4 treinos por semana com as rotinas novas, 1 série de
+trabalho a menos por exercício"). Semana leve: a regra inteira da 9.2 ("Metade das séries,
+mesmas cargas (ou 10% a menos), 3–4 reps sobrando."), além do aviso curto do topo, que segue o
+exemplo da seção 6 do brief.**

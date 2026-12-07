@@ -121,6 +121,11 @@ saturado, sem cards, separação só por linhas finas.
   respeita `env(safe-area-inset-top)` (status bar translúcida).
 - De 360 px ao desktop, numa coluna central de até ~560 px. Nada de rolagem lateral.
 - Com `prefers-reduced-motion`, nenhuma animação.
+- **Peças prontas** (`src/components/`): `Label` (o rótulo), `Section` (linha fina, rótulo e
+  conteúdo), `Checkbox` (linha de 44 px; marcado em ink-0, não no acento) e `TabBar`. Os
+  tokens `text-label` (11 px) e `text-fig` (o número grande) estão no `@theme`. Além da
+  fase, da aba ativa e da média semanal, o acento marca o foco, o botão principal (como no
+  `the-data-app-v3`) e os avisos.
 
 ---
 
@@ -241,21 +246,23 @@ Detalhes na seção 6 do brief. Resumo:
   da fase no acento ("CORTE · SEMANA 3 DE 12"; na Preparação, "PREPARAÇÃO · CORTE COMEÇA EM
   4 JAN"); aviso de semana leve ("SEMANA LEVE · Recesso da UBCO: metade das séries, mesmas
   cargas"); navegação ‹ Hoje › por qualquer dia, com os passados editáveis e os futuros só
-  de leitura (D-18).
+  de leitura (D-18). Fora de hoje, um rótulo diz onde se está ("Ontem", "Há 3 dias",
+  "Amanhã · só leitura").
   - **Treino:** nome e foco (o Superior não tem foco, D-14); exercícios com o nome do Hevy à
-    esquerda e séries × reps em mono à direita; aquecimento do dia; na Preparação, a nota de
-    3–4 treinos e 1 série a menos. As séries ficam como na 9.4: Preparação e semana leve só
-    ganham a nota (D-16). Sem treino, "Descanso". Checkbox "Treino feito" só em dia de
-    treino (D-17).
+    esquerda e séries × reps em mono à direita; aquecimento do dia (D-33); na Preparação, a
+    nota de 3–4 treinos e 1 série a menos. As séries ficam como na 9.4: Preparação e semana
+    leve só ganham a nota (D-16, D-34). Sem treino, "Descanso". Checkbox "Treino feito" só
+    em dia de treino (D-17).
   - **Cardio:** `cardioOf(date)` + checkbox "Cardio feito", só terça, quinta e sábado (D-17).
   - **Comida:** metas da fase em números grandes (kcal e proteína; na Preparação, os textos
-    da 9.1, D-15); as 4 refeições como checkboxes com o resumo de cada uma; o lanche mostra
-    as opções. Na Manutenção, no Bulk e nas Festas, uma linha com os blocos a somar. Domingo
-    e quarta: "Dia de meal prep".
-  - **Passos:** meta da fase + checkbox.
+    da 9.1, D-15); o "Cardápio" da fase (9.1); as 4 refeições como checkboxes com o
+    cabeçalho da 9.7 como resumo (D-31); o lanche mostra as opções. Na Manutenção, no Bulk e
+    nas Festas, os blocos a somar (D-32). Domingo e quarta: "Dia de meal prep".
+  - **Passos:** meta da fase + checkbox "Meta de passos batida".
   - **Peso:** input `inputmode="decimal"` que aceita vírgula, e salvar; mostra o valor do
     dia, a média dos últimos 7 dias (com qualquer número de pesagens e a contagem, D-19) e o
-    peso do plano para a semana.
+    peso do plano para a semana. Salvar de novo no mesmo dia troca o peso e mantém a
+    cintura.
 - **Semana** (`#semana`): segunda a domingo, com ‹ ›. Por dia: treino (ou descanso), cardio
   resumido, meal prep; hoje no acento; treinos e cardios feitos marcados. Contagem "Treinos
   3/5 · Cardio 2/3"; aviso de semana leve; no fim, o checklist de domingo (9.13) como lista
@@ -302,7 +309,13 @@ Detalhes na seção 6 do brief. Resumo:
 | `src/lib/plan.ts`              | Fase, semana da fase, deload, agenda, corre-anda, cardio, peso do plano |
 | `src/lib/rules.ts`             | Médias semanais e sugestão de ajuste                                    |
 | `src/lib/storage.ts`           | Única porta para o `localStorage`                                       |
-| `src/lib/format.ts`            | Números em pt-BR (D-27)                                                 |
+| `src/lib/format.ts`            | Números em pt-BR (D-27); ler o peso digitado                            |
+| `src/lib/day.ts`               | O que a aba Hoje mostra: linha da fase, aquecimento, notas, blocos      |
+| `src/lib/records.ts`           | Mudanças puras no `AppState` (marcar, registrar peso)                   |
+| `src/lib/tabs.ts`              | As 5 abas e a leitura do hash                                           |
+| `src/state/`                   | Context do estado (salva a cada mudança), aba atual e "hoje"            |
+| `src/components/`              | Peças de interface (§3)                                                 |
+| `src/screens/`                 | Uma pasta ou arquivo por aba                                            |
 | `src/data/plan.test.ts`        | Fidelidade do `plan.ts` à seção 9 do brief (D-28)                       |
 | `src/version.ts`               | `APP_VERSION`                                                           |
 | `scripts/`                     | Geração dos ícones PNG                                                  |

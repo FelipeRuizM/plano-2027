@@ -7,8 +7,8 @@ As fases da seção 8 do brief, em ordem. A spec está no `CLAUDE.md`; as decis�
 subir o `APP_VERSION` se houver deploy → commit (conventional commits) → relatório com o que
 mudou e a versão → **parar até o "continua"**.
 
-**Status (2026-12-06):** Fase 1 concluída, v0.2 no ar em
-https://feliperuizm.github.io/plano-2027/. Próxima: Fase 2, depois do "continua".
+**Status (2026-12-06):** Fase 2 concluída, v0.3 no ar em
+https://feliperuizm.github.io/plano-2027/. Próxima: Fase 3, depois do "continua".
 
 ---
 
@@ -32,12 +32,12 @@ https://feliperuizm.github.io/plano-2027/. Próxima: Fase 2, depois do "continua
   - [x] `src/lib/storage.ts`
   - [x] Testes da seção 5 do brief (no mínimo)
 
-- [ ] **Fase 2: casca e Hoje**
-  - [ ] Tokens e fontes
-  - [ ] Barra de abas e navegação por hash
-  - [ ] Tela Hoje completa
-  - [ ] Checkboxes e peso salvando
-  - [ ] Conferir em 393 × 852 (prints de cada aba)
+- [x] **Fase 2: casca e Hoje** (v0.3)
+  - [x] Tokens e fontes
+  - [x] Barra de abas e navegação por hash
+  - [x] Tela Hoje completa
+  - [x] Checkboxes e peso salvando
+  - [x] Conferir em 393 × 852 (prints de cada aba, com o Edge sem janela: o Playwright não está instalado)
 
 - [ ] **Fase 3: Semana, Treinos e Dieta**
   - [ ] Respostas da Fase 1: em que aba ficam a 9.6 (cardio) e a tabela "Treino e cardio" da
@@ -55,7 +55,7 @@ https://feliperuizm.github.io/plano-2027/. Próxima: Fase 2, depois do "continua
   - [ ] Prints em 393 × 852
 
 - [ ] **Fase 5: acabamento** (v1.0)
-  - [ ] PWA: manifest, tags `<meta>` do `index.html`, `icon.svg` e PNGs gerados por script em `scripts/`
+  - [ ] PWA: manifest, tags `<meta>` do `index.html` (o `viewport-fit=cover` já entrou na Fase 2, com a barra de abas), `icon.svg` e PNGs gerados por script em `scripts/`
   - [ ] Acessibilidade: labels, foco, contraste
   - [ ] Lighthouse mobile ≥ 90 em todas as categorias
   - [ ] Deploy da 1.0
