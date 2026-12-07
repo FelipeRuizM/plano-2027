@@ -22,6 +22,21 @@ export function formatKg(kg: number): string {
   return formatDecimal(kg, 1)
 }
 
+/** A waist in cm, with 1 decimal like the weight: "84,5". */
+export function formatCm(cm: number): string {
+  return formatDecimal(cm, 1)
+}
+
+/** A number of the brief as the brief writes it: 78 → "78", 74.8 → "74,8". */
+export function formatPlain(value: number): string {
+  return String(value).replace('.', ',').replace('-', MINUS)
+}
+
+/** "1 pesagem", "3 pesagens". */
+export function countText(count: number, one: string, many: string): string {
+  return `${count} ${count === 1 ? one : many}`
+}
+
 /** "+0,25" or "−0,50". */
 export function formatChange(kg: number): string {
   return formatDecimal(kg, 2, true)

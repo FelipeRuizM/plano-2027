@@ -3,7 +3,10 @@ import {
   addDays,
   dayOfMonth,
   diffDays,
+  formatDateWithYear,
+  formatDayLabel,
   formatLongDate,
+  formatMonthShort,
   formatShortDate,
   formatShortRange,
   formatWeekdayShort,
@@ -11,6 +14,7 @@ import {
   isISODate,
   localTimestamp,
   msUntilNextDay,
+  monthStarts,
   mondayOf,
   pick,
   relativeDay,
@@ -192,5 +196,30 @@ describe('relativeWeek', () => {
 
   it('counts whole weeks across the change to daylight saving', () => {
     expect(relativeWeek('2027-03-15', '2027-03-08')).toBe('Próxima semana')
+  })
+})
+
+describe('dates of the Progresso tab', () => {
+  it('writes a date with its year', () => {
+    expect(formatDateWithYear('2026-12-06')).toBe('6 dez 2026')
+    expect(formatDateWithYear('2027-03-28')).toBe('28 mar 2027')
+  })
+
+  it('labels a day of the list, with the year only when it is not this year', () => {
+    expect(formatDayLabel('2027-01-04', '2027-01-07')).toBe('Seg, 4 jan')
+    expect(formatDayLabel('2026-12-27', '2027-01-07')).toBe('Dom, 27 dez 2026')
+  })
+
+  it('names a month short', () => {
+    expect(formatMonthShort('2026-12-01')).toBe('dez')
+    expect(formatMonthShort('2027-03-31')).toBe('mar')
+  })
+
+  it('lists the first days of the months between two dates', () => {
+    const starts = monthStarts('2026-12-01', '2027-12-31')
+    expect(starts).toHaveLength(13)
+    expect(starts.slice(0, 3)).toEqual(['2026-12-01', '2027-01-01', '2027-02-01'])
+    expect(starts.at(-1)).toBe('2027-12-01')
+    expect(monthStarts('2027-02-15', '2027-02-20')).toEqual(['2027-02-01'])
   })
 })

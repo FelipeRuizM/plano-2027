@@ -1,9 +1,12 @@
 import { describe, expect, it } from 'vitest'
 import {
   capitalize,
+  countText,
   formatChange,
+  formatCm,
   formatDecimal,
   formatKg,
+  formatPlain,
   parseDecimal,
   splitAmount,
 } from './format'
@@ -90,5 +93,24 @@ describe('capitalize', () => {
     )
     expect(capitalize('~2.150 kcal')).toBe('~2.150 kcal')
     expect(capitalize('')).toBe('')
+  })
+})
+
+describe('formats of the Progresso tab', () => {
+  it('writes a waist with 1 decimal', () => {
+    expect(formatCm(84)).toBe('84,0')
+    expect(formatCm(84.46)).toBe('84,5')
+  })
+
+  it('writes a number of the brief as the brief does', () => {
+    expect(formatPlain(78)).toBe('78')
+    expect(formatPlain(74.8)).toBe('74,8')
+    expect(formatPlain(-0.5)).toBe(`${MINUS}0,5`)
+  })
+
+  it('counts in the singular and the plural', () => {
+    expect(countText(1, 'pesagem', 'pesagens')).toBe('1 pesagem')
+    expect(countText(0, 'pesagem', 'pesagens')).toBe('0 pesagens')
+    expect(countText(14, 'pesagem', 'pesagens')).toBe('14 pesagens')
   })
 })

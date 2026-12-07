@@ -1,6 +1,12 @@
 import { useCallback, useMemo, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
-import { deviceStore, loadState, requestPersistence, saveState } from '../lib/storage'
+import {
+  deviceStore,
+  loadState,
+  replaceState,
+  requestPersistence,
+  saveState,
+} from '../lib/storage'
 import type { AppState } from '../lib/storage'
 import { StoreContext } from './store'
 import type { Store } from './store'
@@ -35,9 +41,21 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     [boot],
   )
 
+  const replace = useCallback(
+    (next: AppState) => {
+      // Stored text that couldn't be copied aside is never written over (D-25).
+      if (!boot.loaded.writable || !replaceState(boot.device, next)) return false
+      latest.current = next
+      setState(next)
+      setSaving(true)
+      return true
+    },
+    [boot],
+  )
+
   const store = useMemo<Store>(
-    () => ({ state, saving, loadStatus: boot.loaded.status, update }),
-    [state, saving, boot, update],
+    () => ({ state, saving, loadStatus: boot.loaded.status, update, replace }),
+    [state, saving, boot, update, replace],
   )
   return <StoreContext value={store}>{children}</StoreContext>
 }

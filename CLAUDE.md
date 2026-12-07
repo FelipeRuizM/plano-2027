@@ -126,7 +126,9 @@ saturado, sem cards, separação só por linhas finas.
   em ink-0, não no acento), `DoneMark` (o "feito" da aba Semana, também em ink-0), `TabBar`,
   `TabHeader` (título e linha da fase), `Stepper` (‹ Hoje ›), `DeloadNotice`, `Goal` (meta em
   número grande), `StackedTable` (tabela em que cada linha vira um bloco), as listas de
-  `lists.tsx`, `BlockList`, `ExerciseList` e `OptionTags`. Os tokens `text-label` (11 px) e
+  `lists.tsx`, `BlockList`, `ExerciseList`, `OptionTags`, `Button` (principal no acento,
+  secundário com borda, discreto e o segundo toque), `StatRow` (rótulo e número numa linha) e o
+  hook `useTwoTaps` (confirmação em dois toques). Os tokens `text-label` (11 px) e
   `text-fig` (o número grande) estão no `@theme`. Além da fase, da aba ativa e da média
   semanal, o acento marca o foco, o botão principal (como no `the-data-app-v3`), os avisos e
   o que vale agora nas abas Dieta e Treinos (fase, semana leve, período da corrida, etapa do
@@ -285,14 +287,15 @@ Detalhes na seção 6 do brief. Resumo:
 - **Progresso** (`#progresso`):
   - Topo: média da semana atual (número grande, com a contagem de pesagens, D-19), peso do
     plano para a semana e a diferença, e a `suggestion()` (ok = good, adjust = accent,
-    info = ink-2).
+    info = ink-2). Ordem da aba e o que entra da 9.12 e da 9.13: D-41.
   - Gráfico SVG com a largura real do container (ResizeObserver), ~240 px de altura, de
     1 dez 2026 a 31 dez 2027: faixas de Corte e Bulk com fundo `rule`, plano tracejado em
     ink-2, média semanal em accent (só semanas válidas, D-19), pesagens em accent-dim, linha
     vertical de hoje, rótulos de mês (a cada 2 meses abaixo de 520 px). Vazio: só o plano e
-    "Registre seu primeiro peso".
-  - Registrar: data (padrão hoje), peso e cintura opcional; últimas 14 pesagens com apagar
-    (confirmação em dois toques).
+    "Registre seu primeiro peso". A média fica no meio da semana (D-42). A geometria sai de
+    `lib/chart.ts`, pura e testada.
+  - Registrar: data (padrão hoje, nunca depois), peso e cintura opcional (em branco mantém a
+    do dia, D-43); últimas 14 pesagens com apagar (confirmação em dois toques).
   - Seções 9.12 e 9.13, backup (§4) e a versão do app no rodapé.
 
 ---
@@ -318,6 +321,8 @@ Detalhes na seção 6 do brief. Resumo:
 | `src/lib/dates.ts`             | Única porta para datas                                                  |
 | `src/lib/plan.ts`              | Fase, semana da fase, deload, agenda, corre-anda, cardio, peso do plano |
 | `src/lib/rules.ts`             | Médias semanais e sugestão de ajuste                                    |
+| `src/lib/progress.ts`          | Resumo da semana, últimas pesagens, o que um backup contém              |
+| `src/lib/chart.ts`             | Geometria do gráfico do Progresso                                       |
 | `src/lib/storage.ts`           | Única porta para o `localStorage`                                       |
 | `src/lib/format.ts`            | Números em pt-BR (D-27); ler o peso digitado                            |
 | `src/lib/day.ts`               | Textos montados: linha da fase, aquecimento, notas, blocos, datas       |

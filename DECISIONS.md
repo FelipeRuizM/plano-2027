@@ -209,3 +209,31 @@ D-39: Como contar "Treinos 3/5 · Cardio 2/3" na aba Semana? · **treinos feitos
 treino da 9.3 e cardios feitos nas 3 sessões (terça, quinta e sábado, D-17). O total é 5 em
 toda fase, inclusive na Preparação, que pede 3–4 treinos.** Marcações em outros dias, que só
 chegam por importação, não contam.
+
+## 2026-12-06: Fases 4 e 5
+
+O dono pediu as fases 4 e 5 de uma vez ("you can continue and finish phase 4 and 5 all at
+once"). D-41 a D-43 são leituras do brief feitas sem parar para perguntar e valem até o dono
+objetar.
+
+D-40: As fases 4 e 5 juntas mudam o "uma fase por vez, parar até o continua"? · parar entre
+elas / seguir · **seguir sem parar, mas cada fase ainda tem seu commit, seu deploy e sua
+versão (v0.5 e v1.0, D-4); um relatório só, no fim.**
+
+D-41: O que da 9.12 e da 9.13 entra na aba Progresso, e em que ordem? · só os itens que a
+seção 6 do brief cita / a 9.12 inteira · **a ordem da seção 6 do brief (como em D-37): esta
+semana, gráfico, registrar, últimas pesagens; depois a 9.12 inteira, começando pelo "Peso do
+plano" (os 14 pontos e a nota, que a seção 6 não cita), com "Quando encerrar o corte" junto
+das regras de ajuste, como na 9.12; datas-chave, metas, "Como medir" e backup.** O checklist
+de domingo fica só na Semana (D-3).
+
+D-42: Onde o gráfico põe a média de uma semana, e como liga as semanas? · na segunda / no meio
+da semana · **no meio da semana (o meio da quinta), porque a média é de segunda a domingo; a
+linha liga só semanas válidas seguidas, e uma semana válida sozinha vira um ponto.** A
+semana de 30 nov a 6 dez entra no gráfico, que começa em 1 dez. A faixa de kg vai de 0,5 kg
+abaixo a 0,5 kg acima do que aparece, com uma linha por kg (por 2 kg acima de 8 kg de faixa).
+
+D-43: Como registrar no Progresso? · **data só até hoje; peso obrigatório; cintura em branco
+mantém a que o dia já tinha, como na aba Hoje; um dia que já tem pesagem tem o peso trocado,
+e o formulário avisa antes.** A confirmação em dois toques (apagar e importar) expira em 5 s.
+Sem área de transferência (http na rede local), "Copiar" mostra o JSON para copiar à mão.

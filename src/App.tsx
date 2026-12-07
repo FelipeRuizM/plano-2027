@@ -2,7 +2,7 @@ import { useEffect } from 'react'
 import { StorageNotice } from './components/StorageNotice'
 import { TabBar } from './components/TabBar'
 import { DietScreen } from './screens/diet/DietScreen'
-import { ProgressScreen } from './screens/ProgressScreen'
+import { ProgressScreen } from './screens/progress/ProgressScreen'
 import { TodayScreen } from './screens/today/TodayScreen'
 import { TrainingScreen } from './screens/training/TrainingScreen'
 import { WeekScreen } from './screens/week/WeekScreen'
@@ -29,7 +29,7 @@ export function App() {
           {tab === 'semana' && <WeekScreen today={today} />}
           {tab === 'dieta' && <DietScreen today={today} />}
           {tab === 'treinos' && <TrainingScreen today={today} />}
-          {tab === 'progresso' && <ProgressScreen />}
+          {tab === 'progresso' && <ProgressScreen today={today} />}
         </main>
       </div>
       <TabBar active={tab} />

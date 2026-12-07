@@ -37,6 +37,33 @@ export function setMeal(
   return withDay(state, date, day)
 }
 
+/**
+ * Saves a weigh-in from the Progresso form. A blank waist (null) keeps the one already
+ * logged on that day, as saving from the Hoje tab does (D-43).
+ */
+export function recordWeighIn(
+  state: AppState,
+  date: ISODate,
+  kg: number,
+  waistCm: number | null,
+  savedAt: string,
+): AppState {
+  const next = recordWeight(state, date, kg, savedAt)
+  if (waistCm === null) return next
+  return {
+    ...next,
+    weighIns: { ...next.weighIns, [date]: { date, kg, waistCm, savedAt } },
+  }
+}
+
+/** Removes the weigh-in of a day, after the two taps of the Progresso list (§4). */
+export function deleteWeighIn(state: AppState, date: ISODate): AppState {
+  if (!(date in state.weighIns)) return state
+  const weighIns = { ...state.weighIns }
+  delete weighIns[date]
+  return { ...state, weighIns }
+}
+
 /** Saves the weight of a day, keeping the waist already logged on it. */
 export function recordWeight(
   state: AppState,

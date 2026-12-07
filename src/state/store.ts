@@ -9,6 +9,11 @@ export interface Store {
   loadStatus: LoadStatus
   /** Applies a change (from lib/records.ts) and saves the result. */
   update: (change: (state: AppState) => AppState) => void
+  /**
+   * Replaces everything with an imported backup, after copying the current data aside
+   * (D-25). False when nothing was replaced.
+   */
+  replace: (next: AppState) => boolean
 }
 
 export const StoreContext = createContext<Store | null>(null)

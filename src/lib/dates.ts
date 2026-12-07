@@ -128,6 +128,40 @@ export function formatShortDate(date: ISODate): string {
   return `${day} ${pick(SHORT_MONTHS, month - 1)}`
 }
 
+/** "6 dez 2026". */
+export function formatDateWithYear(date: ISODate): string {
+  return `${formatShortDate(date)} ${parts(date)[0]}`
+}
+
+/** "Dom, 6 dez", with the year when it isn't today's: "Dom, 6 dez 2026". */
+export function formatDayLabel(date: ISODate, today: ISODate): string {
+  const day =
+    parts(date)[0] === parts(today)[0]
+      ? formatShortDate(date)
+      : formatDateWithYear(date)
+  return `${formatWeekdayShort(date)}, ${day}`
+}
+
+/** "dez". */
+export function formatMonthShort(date: ISODate): string {
+  return pick(SHORT_MONTHS, parts(date)[1] - 1)
+}
+
+/** The first day of every month from `from`'s month to `to`'s, in order. */
+export function monthStarts(from: ISODate, to: ISODate): ISODate[] {
+  const [fromYear, fromMonth] = parts(from)
+  const [toYear, toMonth] = parts(to)
+  const starts: ISODate[] = []
+  for (
+    let index = fromYear * 12 + fromMonth - 1;
+    index <= toYear * 12 + toMonth - 1;
+    index++
+  ) {
+    starts.push(`${pad(Math.floor(index / 12), 4)}-${pad((index % 12) + 1)}-01`)
+  }
+  return starts
+}
+
 /** "15–21 fev", or "28 jun – 4 jul" across months. Both ends are inclusive. */
 export function formatShortRange(from: ISODate, to: ISODate): string {
   const [fromYear, fromMonth, fromDay] = parts(from)

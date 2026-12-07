@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest'
-import { recordWeight, setDayFlag, setMeal } from './records'
+import {
+  deleteWeighIn,
+  recordWeighIn,
+  recordWeight,
+  setDayFlag,
+  setMeal,
+} from './records'
 import { emptyState } from './storage'
 import type { AppState } from './storage'
 
@@ -76,5 +82,51 @@ describe('recordWeight', () => {
       kg: 77,
       savedAt: STAMP,
     })
+  })
+})
+
+describe('recordWeighIn', () => {
+  const LATER = '2027-01-05T08:00:00-08:00'
+
+  it('keeps the waist of the day when the waist is left blank (D-43)', () => {
+    expect(
+      recordWeighIn(sample(), '2027-01-05', 77.1, null, LATER).weighIns['2027-01-05'],
+    ).toEqual({ date: '2027-01-05', kg: 77.1, waistCm: 88, savedAt: LATER })
+  })
+
+  it('replaces the waist when one is typed', () => {
+    const before = sample()
+    expect(
+      recordWeighIn(before, '2027-01-05', 77.1, 87.5, LATER).weighIns['2027-01-05'],
+    ).toEqual({ date: '2027-01-05', kg: 77.1, waistCm: 87.5, savedAt: LATER })
+    expect(before).toEqual(sample())
+  })
+
+  it('logs another day without touching the others', () => {
+    const after = recordWeighIn(sample(), '2027-01-02', 78, null, LATER)
+    expect(after.weighIns['2027-01-02']).toEqual({
+      date: '2027-01-02',
+      kg: 78,
+      savedAt: LATER,
+    })
+    expect(after.weighIns['2027-01-05']).toEqual(sample().weighIns['2027-01-05'])
+  })
+})
+
+describe('deleteWeighIn', () => {
+  it('removes only that day', () => {
+    const before = sample()
+    const after = deleteWeighIn(
+      recordWeighIn(before, '2027-01-06', 77, null, STAMP),
+      '2027-01-05',
+    )
+    expect(Object.keys(after.weighIns)).toEqual(['2027-01-06'])
+    expect(after.days).toEqual(before.days)
+    expect(before).toEqual(sample())
+  })
+
+  it('leaves the state alone for a day with no weigh-in', () => {
+    const state = sample()
+    expect(deleteWeighIn(state, '2027-01-09')).toBe(state)
   })
 })

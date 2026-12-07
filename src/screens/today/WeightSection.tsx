@@ -1,38 +1,16 @@
 import { useId, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
-import { Label } from '../../components/Label'
+import { Button } from '../../components/Button'
 import { Section } from '../../components/Section'
+import { StatRow } from '../../components/StatRow'
 import { addDays, localTimestamp } from '../../lib/dates'
-import { formatKg, parseDecimal } from '../../lib/format'
+import { countText, formatKg, parseDecimal } from '../../lib/format'
 import { planWeightForWeek } from '../../lib/plan'
 import { recordWeight } from '../../lib/records'
 import { averageBetween } from '../../lib/rules'
 import { KG_RANGE, isValidKg } from '../../lib/storage'
 import { useStore } from '../../state/useStore'
 import type { DayProps } from './types'
-
-function Stat({
-  label,
-  kg,
-  note = null,
-}: {
-  label: string
-  kg: number | null
-  note?: string | null
-}) {
-  return (
-    <div className="flex items-baseline justify-between gap-4 border-b border-rule py-3">
-      <Label as="dt">{label}</Label>
-      <dd className="text-right">
-        <span className="font-mono text-xl text-ink-0">
-          {kg === null ? '—' : formatKg(kg)}
-        </span>
-        {kg !== null && <span className="ml-1 font-mono text-sm text-ink-2">kg</span>}
-        {note && <span className="block text-xs text-ink-2">{note}</span>}
-      </dd>
-    </div>
-  )
-}
 
 /**
  * The day's weight: typed with a comma or a point and saved with one tap. Below it,
@@ -103,13 +81,9 @@ export function WeightSection({ date, readOnly }: DayProps) {
             kg
           </span>
         </div>
-        <button
-          type="submit"
-          disabled={readOnly}
-          className="h-12 shrink-0 rounded-sm bg-accent px-5 font-mono text-label tracking-[0.14em] text-ground uppercase disabled:bg-rule disabled:text-ink-3"
-        >
+        <Button type="submit" variant="primary" disabled={readOnly}>
           Salvar
-        </button>
+        </Button>
       </form>
       <p
         id={messageId}
@@ -120,15 +94,18 @@ export function WeightSection({ date, readOnly }: DayProps) {
       </p>
 
       <dl className="mt-2 border-t border-rule">
-        <Stat label="Do dia" kg={logged?.kg ?? null} />
-        <Stat
+        <StatRow label="Do dia" value={logged ? formatKg(logged.kg) : null} unit="kg" />
+        <StatRow
           label="Média de 7 dias"
-          kg={week?.average ?? null}
-          note={
-            week ? `${week.count} ${week.count === 1 ? 'pesagem' : 'pesagens'}` : null
-          }
+          value={week ? formatKg(week.average) : null}
+          unit="kg"
+          note={week ? countText(week.count, 'pesagem', 'pesagens') : null}
         />
-        <Stat label="Plano da semana" kg={plan} />
+        <StatRow
+          label="Plano da semana"
+          value={plan === null ? null : formatKg(plan)}
+          unit="kg"
+        />
       </dl>
     </Section>
   )

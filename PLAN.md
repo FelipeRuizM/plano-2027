@@ -7,8 +7,8 @@ As fases da seção 8 do brief, em ordem. A spec está no `CLAUDE.md`; as decis�
 subir o `APP_VERSION` se houver deploy → commit (conventional commits) → relatório com o que
 mudou e a versão → **parar até o "continua"**.
 
-**Status (2026-12-06):** Fase 3 concluída, v0.4 no ar em
-https://feliperuizm.github.io/plano-2027/. Próxima: Fase 4, depois do "continua".
+**Status (2026-12-06):** Fase 4 concluída, v0.5 no ar em
+https://feliperuizm.github.io/plano-2027/. Fase 5 em andamento, no mesmo pedido (D-40).
 
 ---
 
@@ -48,12 +48,12 @@ https://feliperuizm.github.io/plano-2027/. Próxima: Fase 4, depois do "continua
   - [x] Dieta
   - [x] Prints em 393 × 852 (Edge sem janela, como na Fase 2)
 
-- [ ] **Fase 4: Progresso**
-  - [ ] Topo: média da semana, peso do plano, diferença e sugestão
-  - [ ] Gráfico SVG
-  - [ ] Registro e lista das últimas 14 pesagens
-  - [ ] Backup: copiar, baixar e importar
-  - [ ] Prints em 393 × 852
+- [x] **Fase 4: Progresso** (v0.5)
+  - [x] Topo: média da semana, peso do plano, diferença e sugestão
+  - [x] Gráfico SVG
+  - [x] Registro e lista das últimas 14 pesagens
+  - [x] Backup: copiar, baixar e importar
+  - [x] Prints em 393 × 852 (Edge sem janela, como nas fases 2 e 3)
 
 - [ ] **Fase 5: acabamento** (v1.0)
   - [ ] PWA: manifest, tags `<meta>` do `index.html` (o `viewport-fit=cover` já entrou na Fase 2, com a barra de abas), `icon.svg` e PNGs gerados por script em `scripts/`
