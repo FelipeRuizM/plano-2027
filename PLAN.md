@@ -7,8 +7,8 @@ As fases da seção 8 do brief, em ordem. A spec está no `CLAUDE.md`; as decis�
 subir o `APP_VERSION` se houver deploy → commit (conventional commits) → relatório com o que
 mudou e a versão → **parar até o "continua"**.
 
-**Status (2026-12-06):** Fase 0 concluída, v0.1 no ar em
-https://feliperuizm.github.io/plano-2027/. Próxima: Fase 1, depois do "continua".
+**Status (2026-12-06):** Fase 1 concluída, v0.2 no ar em
+https://feliperuizm.github.io/plano-2027/. Próxima: Fase 2, depois do "continua".
 
 ---
 
@@ -23,13 +23,14 @@ https://feliperuizm.github.io/plano-2027/. Próxima: Fase 1, depois do "continua
   - [x] Pages com origem "GitHub Actions"
   - [x] Publicar a tela "Plano 2027 · v0.1" e validar o base path
 
-- [ ] **Fase 1: conteúdo e lógica**
-  - [ ] `src/data/plan.ts`: todo o conteúdo da seção 9, tipado e transcrito sem mudanças
-  - [ ] `src/lib/dates.ts`
-  - [ ] `src/lib/plan.ts`
-  - [ ] `src/lib/rules.ts`
-  - [ ] `src/lib/storage.ts`
-  - [ ] Testes da seção 5 do brief (no mínimo)
+- [x] **Fase 1: conteúdo e lógica** (v0.2)
+  - [x] `src/data/plan.ts`: todo o conteúdo da seção 9, tipado e transcrito sem mudanças
+  - [x] Teste de fidelidade da seção 9 (D-28)
+  - [x] `src/lib/dates.ts` e `src/lib/format.ts`
+  - [x] `src/lib/plan.ts`
+  - [x] `src/lib/rules.ts`
+  - [x] `src/lib/storage.ts`
+  - [x] Testes da seção 5 do brief (no mínimo)
 
 - [ ] **Fase 2: casca e Hoje**
   - [ ] Tokens e fontes
@@ -39,6 +40,8 @@ https://feliperuizm.github.io/plano-2027/. Próxima: Fase 1, depois do "continua
   - [ ] Conferir em 393 × 852 (prints de cada aba)
 
 - [ ] **Fase 3: Semana, Treinos e Dieta**
+  - [ ] Respostas da Fase 1: em que aba ficam a 9.6 (cardio) e a tabela "Treino e cardio" da
+        9.1; o que fazer com o "(seção 9.10)" do almoço
   - [ ] Semana
   - [ ] Treinos
   - [ ] Dieta

@@ -100,3 +100,56 @@ D-21: Que versões instalar, se o TypeScript 7 e o Vitest 5 já saíram? · as m
 brief e do `the-data-app-v3` · **TypeScript `~6.0.3` (o brief pede ~6) e Vitest 4**, a mesma
 major do `the-data-app-v3`. O resto na última versão da mesma major: Vite 8.4, React 19.3,
 Tailwind 4.3, oxlint 1.96, Prettier 3.10.
+
+## 2026-12-06: Fase 1
+
+D-22 a D-30 foram tomadas durante a Fase 1 e valem até o dono objetar.
+
+D-22: `weekInPhase` depois de 31/12/2027, quando o plano acaba · continuar contando as
+Festas / `null` · **`null`**, como na Preparação: não existe "semana 4 de 3".
+
+D-23: Que nome de dia usar na data por extenso · "Segunda-feira, 7 de dezembro" / os nomes da
+9.3 · **os nomes da 9.3** ("Segunda, 7 de dezembro"), na forma do exemplo do brief ("Domingo,
+6 de dezembro").
+
+D-24: Faixa válida da cintura (o brief só limita o peso) · sem limite / 40–200 cm ·
+**40–200 cm**, na lógica do peso (30–250 kg): barra erro de digitação sem barrar medida real.
+
+D-25: Como cumprir "nunca apague dados antigos" ao ler o storage e ao importar · descartar o
+que não for válido / copiar antes · **copiar antes. Texto do storage que não pôde ser lido
+inteiro vai para `plano-2027:v1:rescue:<data-hora>` antes de ser regravado; uma importação
+copia os dados atuais para `plano-2027:v1:before-import:<data-hora>`. Se a cópia falhar, nada
+é gravado e a interface avisa que não está salvando.** Um backup só é aceito inteiro: um item
+inválido recusa o arquivo, com o motivo.
+
+D-26: Como dividir as frases da `suggestion()` em `title` e `detail` · a frase inteira no
+título / título até os dois-pontos ou o parêntese · **título até os dois-pontos ou o
+parêntese; o resto vira o detalhe, com maiúscula e ponto final** ("Calibrando" + "Continue
+pesando todo dia; o corte começa em 4 jan.").
+
+D-27: Casas decimais e arredondamento · **peso com 1 casa, variação com 2 ("perdendo 0,50 kg
+por semana"), sinal de menos "−" como no brief. Os ritmos são arredondados ao grama antes de
+comparar com os limites**, para que um erro de ponto flutuante (0,2499999 no lugar de 0,25)
+não mude a sugestão.
+
+D-28: Como provar que a seção 9 foi "transcrita sem mudanças" · revisão a olho / teste ·
+**teste: o `src/data/plan.test.ts` reconstrói a seção 9 a partir do `plan.ts`, bloco a bloco
+e na ordem, e compara com o brief; outro teste confere que todo texto do `plan.ts` está no
+brief.** Ficam de fora os cabeçalhos das tabelas (rótulos de coluna) e a frase "As aproximadas
+aparecem com…", que é instrução para quem programa. "Quinta acrescenta…" é conferida pela
+montagem dos dois textos. Uma diferença aprovada entra na lista de exceções do teste, citando
+a decisão.
+
+D-29: Em que fuso rodam os testes · o da máquina / `America/Vancouver` /
+`America/Los_Angeles` · **`America/Los_Angeles`: UTC−8 no inverno e horário de verão em
+14/03/2027, o que o brief supõe para Kelowna.** O tzdata 2026b (o do Node 24) põe
+`America/Vancouver` em UTC−7 fixo desde 8 de março de 2026, então o fuso de Kelowna não testa
+mais o horário de verão. O app não depende disso: usa a hora local do aparelho. Rodando a
+suíte em UTC−7 fixo e em UTC+13 com horário de verão, só falham os testes que fixam um offset.
+
+D-30: As 2 primeiras semanas do corte entram nas comparações da `suggestion()`? · sim, depois
+do 14º dia (a §5 do brief ao pé da letra) / não (a 9.12: "não reaja a elas"; "+150 kcal" só
+"depois das 2 primeiras") · **não: no corte, as comparações só usam semanas que começam a
+partir de 18 jan.** Ao pé da letra, em 18 e 19/01 o app compararia a semana 1 com a 2, que é
+perda de água, e poderia pedir "+150 kcal". O primeiro caso de teste do brief começa
+justamente em 18/01. Até haver duas semanas válidas, a sugestão é "Juntando dados".

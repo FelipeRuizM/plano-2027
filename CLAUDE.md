@@ -155,8 +155,12 @@ saturado, sem cards, separação só por linhas finas.
 - `savedAt`: data-hora local com fuso, ex. `2026-12-06T07:12:03-08:00`, montada no
   `dates.ts` (D-12).
 - Valide tudo que vem do storage ou de uma importação: data válida, peso entre 30 e 250 kg,
-  booleanos.
-- Mudou o formato: nova versão + migração. Nunca apague dados antigos.
+  cintura entre 40 e 200 cm (D-24), booleanos.
+- Mudou o formato: nova versão + migração. Nunca apague dados antigos (D-25): texto do
+  storage que não pôde ser lido inteiro é copiado para `plano-2027:v1:rescue:<data-hora>`
+  antes de ser regravado, e uma importação copia os dados atuais para
+  `plano-2027:v1:before-import:<data-hora>`. Se a cópia falhar, nada é gravado. Um backup só
+  é aceito inteiro.
 - `navigator.storage.persist()` no primeiro registro, se existir.
 - **Backup** na aba Progresso: copiar o JSON, baixar `plano-2027-backup-AAAA-MM-DD.json` e
   importar (colar ou escolher arquivo), com confirmação em dois toques antes de substituir.
@@ -168,17 +172,20 @@ saturado, sem cards, separação só por linhas finas.
 ## 5. Datas e regras (lógica pura, toda testada)
 
 **Datas.** Strings locais `AAAA-MM-DD`, tratadas **só** por `src/lib/dates.ts`. **Nunca use
-`toISOString()`**: às 17h em Kelowna (UTC−8) ela já devolve o dia seguinte. Conta de dias não
-pode quebrar no horário de verão. "Hoje" se recalcula quando o app volta ao primeiro plano
-(`visibilitychange`). Semana = segunda a domingo. Números em pt-BR: vírgula decimal, peso com
-1 casa.
+`toISOString()`**: ela trabalha em UTC, e às 17h em Kelowna já devolve o dia seguinte. Conta
+de dias não pode quebrar no horário de verão. Os testes rodam em `America/Los_Angeles`, que
+tem horário de verão, porque Kelowna está em UTC−7 fixo desde março de 2026 (D-29). "Hoje" se
+recalcula quando o app volta ao primeiro plano (`visibilitychange`). Semana = segunda a
+domingo. Números em pt-BR, por `src/lib/format.ts`: vírgula decimal, sinal "−", peso com 1
+casa e variação com 2 (D-27).
 
 **`src/lib/plan.ts`**
 
 - `phaseOf(date)`: fase da 9.1 (datas inclusivas). Antes da primeira data, Preparação;
   depois da última, Festas.
 - `weekInPhase(date)`: `{ n, total }`, contando do início da fase (semana 1 = os 7 primeiros
-  dias). Na Preparação, `null`; `total` arredonda para cima (Festas = 3) (D-8).
+  dias). Na Preparação e depois de 31/12/2027, `null` (D-8, D-22); `total` arredonda para
+  cima (Festas = 3) (D-8).
 - `deloadOf(date)`: a semana leve da 9.2, ou `undefined`.
 - `scheduleOf(date)`: treino e tipo de cardio do dia da semana (9.3).
 - `runWalkStep(date)`: só no Corte. `semana = floor((date − 2027-01-04) / 7)`,
@@ -209,15 +216,20 @@ pode quebrar no horário de verão. "Hoje" se recalcula quando o app volta ao pr
   - Bulk: compara a última semana válida com a semana válida de pelo menos 28 dias antes.
     Ganho abaixo de 0,3 kg: adjust "+1 bloco (repita o B ou o C)"; acima de 1,0 kg: adjust
     "−1 bloco"; senão ok "Manter". Sem esse intervalo: info "Juntando dados".
-- As comparações só usam semanas válidas que começam dentro da fase atual (D-2). Sem duas
+- As comparações só usam semanas válidas que começam dentro da fase atual (D-2); no Corte,
+  só a partir de 18 jan, porque as 2 primeiras semanas são água e glicogênio (D-30). Sem duas
   semanas para comparar: info "Juntando dados"; "Sem dados ainda" só quando não existe
   nenhuma semana válida (D-10).
 - No Bulk, se a referência estiver a mais de 28 dias: ganho × 28 ÷ dias entre as semanas
   (D-11).
-- O `detail` traz os números da comparação e a ação da 9.12 (D-13).
+- O `title` vai até os dois-pontos ou o parêntese das frases acima, e o resto vira o
+  `detail`, com maiúscula e ponto final (D-26). O `detail` traz os números da comparação e a
+  ação da 9.12 (D-13). Os ritmos são arredondados ao grama antes de comparar (D-27).
 
 **Testes (Vitest, ambiente node):** no mínimo a tabela "Testes obrigatórios" da seção 5 do
-brief. Ela é o critério de aceite da lógica.
+brief. Ela é o critério de aceite da lógica. O `src/data/plan.test.ts` reconstrói a seção 9 a
+partir do `plan.ts` e compara com o brief nos dois sentidos (D-28): se o conteúdo mudar, o
+teste falha.
 
 ---
 
@@ -225,7 +237,7 @@ brief. Ela é o critério de aceite da lógica.
 
 Detalhes na seção 6 do brief. Resumo:
 
-- **Hoje** (`#hoje`, aba padrão). Topo: data por extenso ("Domingo, 6 de dezembro"); linha
+- **Hoje** (`#hoje`, aba padrão). Topo: data por extenso ("Domingo, 6 de dezembro", D-23); linha
   da fase no acento ("CORTE · SEMANA 3 DE 12"; na Preparação, "PREPARAÇÃO · CORTE COMEÇA EM
   4 JAN"); aviso de semana leve ("SEMANA LEVE · Recesso da UBCO: metade das séries, mesmas
   cargas"); navegação ‹ Hoje › por qualquer dia, com os passados editáveis e os futuros só
@@ -290,6 +302,8 @@ Detalhes na seção 6 do brief. Resumo:
 | `src/lib/plan.ts`              | Fase, semana da fase, deload, agenda, corre-anda, cardio, peso do plano |
 | `src/lib/rules.ts`             | Médias semanais e sugestão de ajuste                                    |
 | `src/lib/storage.ts`           | Única porta para o `localStorage`                                       |
+| `src/lib/format.ts`            | Números em pt-BR (D-27)                                                 |
+| `src/data/plan.test.ts`        | Fidelidade do `plan.ts` à seção 9 do brief (D-28)                       |
 | `src/version.ts`               | `APP_VERSION`                                                           |
 | `scripts/`                     | Geração dos ícones PNG                                                  |
 | `public/manifest.webmanifest`  | Manifesto do PWA                                                        |
