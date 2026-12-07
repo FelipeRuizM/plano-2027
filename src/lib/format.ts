@@ -1,9 +1,14 @@
 /**
  * Numbers in pt-BR (CLAUDE.md §5): decimal comma, and the minus sign (U+2212) the brief
- * uses. Weights get 1 decimal and changes 2 (D-27).
+ * uses. Weights get 1 decimal and changes 2 (D-27). Also small text helpers for the UI.
  */
 
 const MINUS = '−'
+
+/** The text with a capital first letter, for a 9.x note shown on a line of its own. */
+export function capitalize(text: string): string {
+  return text.charAt(0).toUpperCase() + text.slice(1)
+}
 
 /** A sign only when the rounded value isn't zero; "+" only when `signed`. */
 export function formatDecimal(value: number, digits: number, signed = false): string {

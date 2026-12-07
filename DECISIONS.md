@@ -178,3 +178,34 @@ texto "Treino" da fase na 9.1 ("3–4 treinos por semana com as rotinas novas, 1
 trabalho a menos por exercício"). Semana leve: a regra inteira da 9.2 ("Metade das séries,
 mesmas cargas (ou 10% a menos), 3–4 reps sobrando."), além do aviso curto do topo, que segue o
 exemplo da seção 6 do brief.**
+
+## 2026-12-06: Fase 3
+
+D-35 e D-36 foram propostas no relatório da Fase 2 e aceitas com o "continua". D-37 a D-39 são
+leituras da seção 6 do brief feitas nas abas Semana, Treinos e Dieta e valem até o dono objetar.
+
+D-35: Em que aba ficam a 9.6 (Cardio) e a tabela "Treino e cardio" da 9.1, que a seção 6 do
+brief não põe em nenhuma? · Treinos / Dieta / só aos pedaços na aba Hoje · **Treinos: a tabela
+no topo, com a fase atual marcada, e a 9.6 inteira numa seção "Cardio" no fim da aba, depois da
+9.5.** Ali, o "{minutos da fase}" do texto da zona 2 sai com os minutos da fase atual, como no
+`cardioOf` (D-20); a tabela do topo dá os minutos de cada fase.
+
+D-36: O almoço da 9.7 diz "(seção 9.10)", mas o app não numera as seções · manter / trocar ·
+**trocar só esse trecho por "(veja Meus ingredientes)", com link para a seção na aba Dieta.** O
+teste de fidelidade (D-28) tem a exceção, citando esta decisão.
+
+D-37: Em que ordem ficam as seções das abas Dieta e Treinos, se a lista da seção 6 do brief não
+segue a ordem da seção 9? · a da seção 9 / a da seção 6 · **a da seção 6.** Dieta: cardápio
+(com o lanche), blocos, ingredientes, hambúrguer, trocas, meal prep e compra, comer fora,
+suplementos, sono e regras práticas. Treinos: a semana, como fazer as séries, os 5 treinos,
+cargas de partida, progressão, semanas leves, cotovelos e lombar e semana apertada.
+
+D-38: A tabela das fases da aba Dieta tem só Corte, Manutenção e Bulk, como diz a seção 6 do
+brief, ou as 5 linhas da 9.1? · 3 / 5 · **as 5**, para que a fase atual esteja sempre marcada,
+também na Preparação e nas Festas. No celular, cada fase vira um bloco com as colunas da 9.1
+como rótulos.
+
+D-39: Como contar "Treinos 3/5 · Cardio 2/3" na aba Semana? · **treinos feitos nos 5 dias de
+treino da 9.3 e cardios feitos nas 3 sessões (terça, quinta e sábado, D-17). O total é 5 em
+toda fase, inclusive na Preparação, que pede 3–4 treinos.** Marcações em outros dias, que só
+chegam por importação, não contam.

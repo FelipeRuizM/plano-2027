@@ -1,6 +1,7 @@
 import { Checkbox } from '../../components/Checkbox'
+import { ExerciseList } from '../../components/ExerciseList'
 import { Section } from '../../components/Section'
-import { exerciseParts, warmupOf, workoutNotesOf } from '../../lib/day'
+import { warmupOf, workoutAbout, workoutNotesOf } from '../../lib/day'
 import { scheduleOf } from '../../lib/plan'
 import { setDayFlag } from '../../lib/records'
 import { useStore } from '../../state/useStore'
@@ -19,15 +20,10 @@ export function WorkoutSection({ date, readOnly }: DayProps) {
     )
   }
 
-  // The Superior has no focus in 9.4 (D-14).
-  const about = [workout.focus, `principal: ${workout.main}`]
-    .filter((part) => part !== null)
-    .join(' · ')
-
   return (
     <Section title="Treino">
       <h3 className="text-xl font-medium text-ink-0">{workout.name}</h3>
-      <p className="text-sm text-ink-2">{about}</p>
+      <p className="text-sm text-ink-2">{workoutAbout(workout)}</p>
 
       {workoutNotesOf(date).map((note) => (
         <p key={note} className="mt-3 text-ink-1">
@@ -43,30 +39,9 @@ export function WorkoutSection({ date, readOnly }: DayProps) {
         ))}
       </ul>
 
-      <ol className="mt-4 border-t border-rule">
-        {workout.exercises.map((exercise) => {
-          const parts = exerciseParts(exercise)
-          return (
-            <li
-              key={exercise.name}
-              className="flex items-start justify-between gap-4 border-b border-rule py-3"
-            >
-              <span className="min-w-0 text-ink-1">
-                {parts.name}
-                {parts.cue && (
-                  <span className="block text-sm text-ink-2">{parts.cue}</span>
-                )}
-              </span>
-              <span className="shrink-0 text-right font-mono text-ink-0">
-                {parts.sets} × {parts.reps}
-                {parts.repsNote && (
-                  <span className="block text-xs text-ink-2">{parts.repsNote}</span>
-                )}
-              </span>
-            </li>
-          )
-        })}
-      </ol>
+      <div className="mt-4">
+        <ExerciseList exercises={workout.exercises} />
+      </div>
 
       <div className="mt-3">
         <Checkbox

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import {
+  capitalize,
   formatChange,
   formatDecimal,
   formatKg,
@@ -74,5 +75,20 @@ describe('splitAmount', () => {
   it('leaves sentences alone (D-15)', () => {
     expect(splitAmount('Como hoje, registrando tudo')).toBeNull()
     expect(splitAmount('Subir aos poucos até 180 g')).toBeNull()
+  })
+
+  it('leaves the 9.1 fat and carbohydrate goals readable', () => {
+    expect(splitAmount('50–65 g')).toEqual({ value: '50–65', unit: 'g', note: null })
+    expect(splitAmount('~230 g')).toEqual({ value: '~230', unit: 'g', note: null })
+  })
+})
+
+describe('capitalize', () => {
+  it('capitalizes the first letter only', () => {
+    expect(capitalize('domingo e quarta, ~1 hora cada.')).toBe(
+      'Domingo e quarta, ~1 hora cada.',
+    )
+    expect(capitalize('~2.150 kcal')).toBe('~2.150 kcal')
+    expect(capitalize('')).toBe('')
   })
 })

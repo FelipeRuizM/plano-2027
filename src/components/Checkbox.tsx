@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { CheckIcon } from './CheckIcon'
 
 /**
  * A checkbox row with a 44px target (CLAUDE.md §3). The native input stays in the page
@@ -31,14 +32,7 @@ export function Checkbox({
         aria-hidden="true"
         className="grid size-6 shrink-0 place-items-center rounded-sm border border-ink-3 text-transparent peer-checked:border-ink-0 peer-checked:bg-ink-0 peer-checked:text-ground peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent"
       >
-        <svg viewBox="0 0 16 16" className="size-4" fill="none">
-          <path
-            d="M3.5 8.5l3 3 6-7"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="square"
-          />
-        </svg>
+        <CheckIcon className="size-4" />
       </span>
       <span className="min-w-0 flex-1">{children}</span>
     </label>

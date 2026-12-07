@@ -121,11 +121,16 @@ saturado, sem cards, separação só por linhas finas.
   respeita `env(safe-area-inset-top)` (status bar translúcida).
 - De 360 px ao desktop, numa coluna central de até ~560 px. Nada de rolagem lateral.
 - Com `prefers-reduced-motion`, nenhuma animação.
-- **Peças prontas** (`src/components/`): `Label` (o rótulo), `Section` (linha fina, rótulo e
-  conteúdo), `Checkbox` (linha de 44 px; marcado em ink-0, não no acento) e `TabBar`. Os
-  tokens `text-label` (11 px) e `text-fig` (o número grande) estão no `@theme`. Além da
-  fase, da aba ativa e da média semanal, o acento marca o foco, o botão principal (como no
-  `the-data-app-v3`) e os avisos.
+- **Peças prontas** (`src/components/`): `Label` (o rótulo), `Section` (linha fina, rótulo,
+  nota opcional e conteúdo; com `id`, é destino de link), `Checkbox` (linha de 44 px; marcado
+  em ink-0, não no acento), `DoneMark` (o "feito" da aba Semana, também em ink-0), `TabBar`,
+  `TabHeader` (título e linha da fase), `Stepper` (‹ Hoje ›), `DeloadNotice`, `Goal` (meta em
+  número grande), `StackedTable` (tabela em que cada linha vira um bloco), as listas de
+  `lists.tsx`, `BlockList`, `ExerciseList` e `OptionTags`. Os tokens `text-label` (11 px) e
+  `text-fig` (o número grande) estão no `@theme`. Além da fase, da aba ativa e da média
+  semanal, o acento marca o foco, o botão principal (como no `the-data-app-v3`), os avisos e
+  o que vale agora nas abas Dieta e Treinos (fase, semana leve, período da corrida, etapa do
+  corre-anda). Uma seção que recebe o foco por um link não ganha o contorno do foco.
 
 ---
 
@@ -263,15 +268,20 @@ Detalhes na seção 6 do brief. Resumo:
     dia, a média dos últimos 7 dias (com qualquer número de pesagens e a contagem, D-19) e o
     peso do plano para a semana. Salvar de novo no mesmo dia troca o peso e mantém a
     cintura.
-- **Semana** (`#semana`): segunda a domingo, com ‹ ›. Por dia: treino (ou descanso), cardio
-  resumido, meal prep; hoje no acento; treinos e cardios feitos marcados. Contagem "Treinos
-  3/5 · Cardio 2/3"; aviso de semana leve; no fim, o checklist de domingo (9.13) como lista
-  fixa, sem marcação (D-3).
-- **Dieta** (`#dieta`): metas da fase atual em destaque; tabela Corte, Manutenção e Bulk com
-  a atual marcada; seções 9.7 a 9.11.
-- **Treinos** (`#treinos`): seções 9.3 a 9.5: a semana (dia → treino → principal), como
-  fazer as séries, os 5 treinos, cargas de partida, progressão, semanas leves com as datas,
-  cotovelos e lombar, semana apertada.
+- **Semana** (`#semana`): segunda a domingo, com ‹ Hoje ›. Por dia: treino (ou descanso),
+  cardio resumido, meal prep; hoje no acento; treinos e cardios feitos marcados. Contagem
+  "Treinos 3/5 · Cardio 2/3": treinos feitos nos 5 dias de treino da 9.3 e cardios feitos nas
+  3 sessões, com total 5 em toda fase (D-39); aviso de semana leve; no fim, o checklist de
+  domingo (9.13) como lista fixa, sem marcação (D-3).
+- **Dieta** (`#dieta`): metas da fase atual em destaque; a tabela "Dieta e ritmo" da 9.1 com
+  as 5 fases, uma por bloco, e a atual marcada (D-38); seções 9.7 a 9.11 na ordem da seção 6
+  do brief (D-37). O "(veja Meus ingredientes)" do almoço leva à seção (D-36).
+- **Treinos** (`#treinos`): no topo, a tabela "Treino e cardio" da 9.1 com a fase atual
+  marcada (D-35); depois as seções 9.3 a 9.5 na ordem da seção 6 do brief (D-37): a semana
+  (dia → treino → principal), como fazer as séries, os 5 treinos, cargas de partida,
+  progressão, semanas leves com as datas (a atual marcada), cotovelos e lombar, semana
+  apertada; no fim, a 9.6 inteira (D-35), com os minutos de zona 2 da fase atual e o período
+  da corrida e a etapa do corre-anda atuais marcados.
 - **Progresso** (`#progresso`):
   - Topo: média da semana atual (número grande, com a contagem de pesagens, D-19), peso do
     plano para a semana e a diferença, e a `suggestion()` (ok = good, adjust = accent,
@@ -310,7 +320,8 @@ Detalhes na seção 6 do brief. Resumo:
 | `src/lib/rules.ts`             | Médias semanais e sugestão de ajuste                                    |
 | `src/lib/storage.ts`           | Única porta para o `localStorage`                                       |
 | `src/lib/format.ts`            | Números em pt-BR (D-27); ler o peso digitado                            |
-| `src/lib/day.ts`               | O que a aba Hoje mostra: linha da fase, aquecimento, notas, blocos      |
+| `src/lib/day.ts`               | Textos montados: linha da fase, aquecimento, notas, blocos, datas       |
+| `src/lib/week.ts`              | A contagem de treinos e cardios da aba Semana (D-39)                    |
 | `src/lib/records.ts`           | Mudanças puras no `AppState` (marcar, registrar peso)                   |
 | `src/lib/tabs.ts`              | As 5 abas e a leitura do hash                                           |
 | `src/state/`                   | Context do estado (salva a cada mudança), aba atual e "hoje"            |

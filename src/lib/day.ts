@@ -1,5 +1,6 @@
 /**
- * What the Hoje tab shows for a date (CLAUDE.md §6), on top of lib/plan.ts.
+ * What the tabs show (CLAUDE.md §6), on top of lib/plan.ts: the phase line, the phase
+ * dates, the warm-up, the notes over the sets and the calorie blocks.
  */
 import { calorieBlocks, deloadRule, execution } from '../data/plan'
 import type {
@@ -8,9 +9,11 @@ import type {
   ExecutionItem,
   ExecutionItemId,
   Exercise,
+  Phase,
   PhaseId,
+  Workout,
 } from '../data/plan'
-import { formatShortDate } from './dates'
+import { formatShortDate, formatShortRange } from './dates'
 import type { ISODate, Weekday } from './dates'
 import { deloadOf, phaseById, phaseOf, scheduleOf, weekInPhase } from './plan'
 
@@ -27,6 +30,20 @@ export function phaseLine(date: ISODate): string {
   }
   const week = weekInPhase(date)
   return week ? `${phase.name} · semana ${week.n} de ${week.total}` : phase.name
+}
+
+/** "4 jan – 28 mar", inclusive; "até 3 jan" for the Preparação, which has no start. */
+export function phaseDates(phase: Phase): string {
+  return phase.start === null
+    ? `até ${formatShortDate(phase.end)}`
+    : formatShortRange(phase.start, phase.end)
+}
+
+/** "peito, ombro, tríceps · principal: supino inclinado"; the Superior has no focus (D-14). */
+export function workoutAbout(workout: Workout): string {
+  return [workout.focus, `principal: ${workout.main}`]
+    .filter((part): part is string => part !== null)
+    .join(' · ')
 }
 
 function executionItem(id: ExecutionItemId): ExecutionItem {

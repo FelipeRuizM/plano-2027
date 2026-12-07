@@ -1,18 +1,24 @@
 import { describe, expect, it } from 'vitest'
 import {
   addDays,
+  dayOfMonth,
   diffDays,
   formatLongDate,
   formatShortDate,
+  formatShortRange,
+  formatWeekdayShort,
+  formatWeekRange,
   isISODate,
   localTimestamp,
   msUntilNextDay,
   mondayOf,
   pick,
   relativeDay,
+  relativeWeek,
   toISODate,
   today,
   weekdayOf,
+  weekOf,
 } from './dates'
 
 describe('test time zone', () => {
@@ -78,6 +84,23 @@ describe('weeks', () => {
     expect(mondayOf('2027-01-04')).toBe('2027-01-04')
     expect(mondayOf('2027-01-10')).toBe('2027-01-04')
   })
+
+  it('lists the 7 days of the week, across the new year', () => {
+    expect(weekOf('2027-01-01')).toEqual([
+      '2026-12-28',
+      '2026-12-29',
+      '2026-12-30',
+      '2026-12-31',
+      '2027-01-01',
+      '2027-01-02',
+      '2027-01-03',
+    ])
+  })
+
+  it('has 7 days in the week the clocks change', () => {
+    expect(weekOf('2027-03-14').at(-1)).toBe('2027-03-14')
+    expect(weekOf('2027-03-14')).toHaveLength(7)
+  })
 })
 
 describe('formatting', () => {
@@ -90,6 +113,25 @@ describe('formatting', () => {
   it('writes short dates as the brief does', () => {
     expect(formatShortDate('2027-01-04')).toBe('4 jan')
     expect(formatShortDate('2027-05-30')).toBe('30 mai')
+  })
+
+  it('writes the weekday in 3 letters and the day of the month', () => {
+    expect(formatWeekdayShort('2027-01-04')).toBe('Seg')
+    expect(formatWeekdayShort('2027-01-09')).toBe('Sáb')
+    expect(formatWeekdayShort('2026-12-06')).toBe('Dom')
+    expect(dayOfMonth('2026-12-06')).toBe(6)
+  })
+
+  it('writes short ranges, closing the dash within a month', () => {
+    expect(formatShortRange('2027-02-15', '2027-02-21')).toBe('15–21 fev')
+    expect(formatShortRange('2027-06-28', '2027-07-04')).toBe('28 jun – 4 jul')
+    expect(formatShortRange('2026-12-28', '2027-01-03')).toBe('28 dez – 3 jan')
+  })
+
+  it('writes the week of a date, Monday to Sunday', () => {
+    expect(formatWeekRange('2026-12-09')).toBe('7 a 13 de dezembro')
+    expect(formatWeekRange('2026-12-06')).toBe('30 de novembro a 6 de dezembro')
+    expect(formatWeekRange('2027-01-01')).toBe('28 de dezembro a 3 de janeiro')
   })
 })
 
@@ -135,5 +177,20 @@ describe('relativeDay', () => {
     expect(relativeDay('2026-12-07', '2026-12-06')).toBe('Amanhã')
     expect(relativeDay('2026-12-01', '2026-12-06')).toBe('Há 5 dias')
     expect(relativeDay('2027-01-04', '2026-12-06')).toBe('Daqui a 29 dias')
+  })
+})
+
+describe('relativeWeek', () => {
+  it('names the week from this one, whatever the day', () => {
+    // 2026-12-06 is a Sunday: its week started on 30 November.
+    expect(relativeWeek('2026-11-30', '2026-12-06')).toBe('Esta semana')
+    expect(relativeWeek('2026-11-29', '2026-12-06')).toBe('Semana passada')
+    expect(relativeWeek('2026-12-07', '2026-12-06')).toBe('Próxima semana')
+    expect(relativeWeek('2026-11-16', '2026-12-06')).toBe('Há 2 semanas')
+    expect(relativeWeek('2027-01-04', '2026-12-06')).toBe('Daqui a 5 semanas')
+  })
+
+  it('counts whole weeks across the change to daylight saving', () => {
+    expect(relativeWeek('2027-03-15', '2027-03-08')).toBe('Próxima semana')
   })
 })

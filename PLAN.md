@@ -7,8 +7,8 @@ As fases da seção 8 do brief, em ordem. A spec está no `CLAUDE.md`; as decis�
 subir o `APP_VERSION` se houver deploy → commit (conventional commits) → relatório com o que
 mudou e a versão → **parar até o "continua"**.
 
-**Status (2026-12-06):** Fase 2 concluída, v0.3 no ar em
-https://feliperuizm.github.io/plano-2027/. Próxima: Fase 3, depois do "continua".
+**Status (2026-12-06):** Fase 3 concluída, v0.4 no ar em
+https://feliperuizm.github.io/plano-2027/. Próxima: Fase 4, depois do "continua".
 
 ---
 
@@ -39,13 +39,14 @@ https://feliperuizm.github.io/plano-2027/. Próxima: Fase 3, depois do "continua
   - [x] Checkboxes e peso salvando
   - [x] Conferir em 393 × 852 (prints de cada aba, com o Edge sem janela: o Playwright não está instalado)
 
-- [ ] **Fase 3: Semana, Treinos e Dieta**
-  - [ ] Respostas da Fase 1: em que aba ficam a 9.6 (cardio) e a tabela "Treino e cardio" da
-        9.1; o que fazer com o "(seção 9.10)" do almoço
-  - [ ] Semana
-  - [ ] Treinos
-  - [ ] Dieta
-  - [ ] Prints em 393 × 852
+- [x] **Fase 3: Semana, Treinos e Dieta** (v0.4)
+  - [x] Respostas da Fase 1: em que aba ficam a 9.6 (cardio) e a tabela "Treino e cardio" da
+        9.1 (Treinos, D-35); o que fazer com o "(seção 9.10)" do almoço (link para "Meus
+        ingredientes", D-36)
+  - [x] Semana
+  - [x] Treinos
+  - [x] Dieta
+  - [x] Prints em 393 × 852 (Edge sem janela, como na Fase 2)
 
 - [ ] **Fase 4: Progresso**
   - [ ] Topo: média da semana, peso do plano, diferença e sugestão

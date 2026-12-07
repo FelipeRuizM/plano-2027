@@ -71,6 +71,12 @@ textarea {
   outline-offset: 2px;
 }
 
+/* A section a link jumps to takes the focus for screen readers, without a frame around
+   the whole block (D-36). Nothing a tap or a key acts on has tabindex -1. */
+[tabindex='-1']:focus {
+  outline: none;
+}
+
 /* sr-only clips with overflow: hidden, which can still widen the scrollable area;
    clip takes it out of the page's overflow. */
 .sr-only {

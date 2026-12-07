@@ -1,6 +1,15 @@
 import { describe, expect, it } from 'vitest'
-import { workouts } from '../data/plan'
-import { blocksOf, exerciseParts, phaseLine, warmupOf, workoutNotesOf } from './day'
+import { phases, workouts } from '../data/plan'
+import {
+  blocksOf,
+  exerciseParts,
+  phaseDates,
+  phaseLine,
+  warmupOf,
+  workoutAbout,
+  workoutNotesOf,
+} from './day'
+import { workoutById } from './plan'
 
 describe('phaseLine', () => {
   it('says when the cut starts while in the Preparação', () => {
@@ -15,6 +24,27 @@ describe('phaseLine', () => {
 
   it('names only the phase after the plan ends', () => {
     expect(phaseLine('2028-01-03')).toBe('Festas')
+  })
+})
+
+describe('phaseDates', () => {
+  it('writes each phase from its first to its last day', () => {
+    expect(phases.map(phaseDates)).toEqual([
+      'até 3 jan',
+      '4 jan – 28 mar',
+      '29 mar – 25 abr',
+      '26 abr – 12 dez',
+      '13–31 dez',
+    ])
+  })
+})
+
+describe('workoutAbout', () => {
+  it('gives the focus and the main lift, or only the main lift (D-14)', () => {
+    expect(workoutAbout(workoutById('push'))).toBe(
+      'peito, ombro, tríceps · principal: supino inclinado',
+    )
+    expect(workoutAbout(workoutById('upper'))).toBe('principal: supino reto')
   })
 })
 

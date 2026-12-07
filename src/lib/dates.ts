@@ -100,16 +100,52 @@ export function mondayOf(date: ISODate): ISODate {
   return addDays(date, 1 - weekdayOf(date))
 }
 
+/** The 7 days of the date's week, Monday to Sunday. */
+export function weekOf(date: ISODate): ISODate[] {
+  const monday = mondayOf(date)
+  return Array.from({ length: 7 }, (_, i) => addDays(monday, i))
+}
+
+/** The day of the month, 1 to 31. */
+export function dayOfMonth(date: ISODate): number {
+  return parts(date)[2]
+}
+
 /** "Domingo, 6 de dezembro". */
 export function formatLongDate(date: ISODate): string {
   const [, month, day] = parts(date)
   return `${pick(WEEKDAY_NAMES, weekdayOf(date) - 1)}, ${day} de ${pick(MONTHS, month - 1)}`
 }
 
+/** "Seg", "Ter"… "Dom": the 9.3 names cut to 3 letters. */
+export function formatWeekdayShort(date: ISODate): string {
+  return pick(WEEKDAY_NAMES, weekdayOf(date) - 1).slice(0, 3)
+}
+
 /** "4 jan", as the brief writes dates. */
 export function formatShortDate(date: ISODate): string {
   const [, month, day] = parts(date)
   return `${day} ${pick(SHORT_MONTHS, month - 1)}`
+}
+
+/** "15–21 fev", or "28 jun – 4 jul" across months. Both ends are inclusive. */
+export function formatShortRange(from: ISODate, to: ISODate): string {
+  const [fromYear, fromMonth, fromDay] = parts(from)
+  const [toYear, toMonth] = parts(to)
+  return fromYear === toYear && fromMonth === toMonth
+    ? `${fromDay}–${formatShortDate(to)}`
+    : `${formatShortDate(from)} – ${formatShortDate(to)}`
+}
+
+/** The date's week, Monday to Sunday: "7 a 13 de dezembro", "28 de dezembro a 3 de janeiro". */
+export function formatWeekRange(date: ISODate): string {
+  const monday = mondayOf(date)
+  const [, fromMonth, fromDay] = parts(monday)
+  const [, toMonth, toDay] = parts(addDays(monday, 6))
+  const month = (number: number) => pick(MONTHS, number - 1)
+  return fromMonth === toMonth
+    ? `${fromDay} a ${toDay} de ${month(toMonth)}`
+    : `${fromDay} de ${month(fromMonth)} a ${toDay} de ${month(toMonth)}`
 }
 
 /** Local date and time with the UTC offset, like 2026-12-06T07:12:03-08:00 (D-12). */
@@ -134,4 +170,13 @@ export function relativeDay(date: ISODate, today: ISODate): string {
   if (days === -1) return 'Ontem'
   if (days === 1) return 'Amanhã'
   return days < 0 ? `Há ${-days} dias` : `Daqui a ${days} dias`
+}
+
+/** Where the date's week sits from today's: "Semana passada", "Daqui a 3 semanas"… */
+export function relativeWeek(date: ISODate, today: ISODate): string {
+  const weeks = diffDays(mondayOf(today), mondayOf(date)) / 7
+  if (weeks === 0) return 'Esta semana'
+  if (weeks === -1) return 'Semana passada'
+  if (weeks === 1) return 'Próxima semana'
+  return weeks < 0 ? `Há ${-weeks} semanas` : `Daqui a ${weeks} semanas`
 }

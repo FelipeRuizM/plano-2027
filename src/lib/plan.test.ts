@@ -1,12 +1,15 @@
 import { describe, expect, it } from 'vitest'
-import { phases } from '../data/plan'
+import { cardio, phases } from '../data/plan'
 import { addDays, pick, weekdayOf } from './dates'
 import {
   cardioOf,
+  cardioTypeText,
   deloadOf,
+  phaseById,
   phaseOf,
   planWeight,
   planWeightForWeek,
+  runRowOf,
   runWalkStep,
   scheduleOf,
   weekInPhase,
@@ -202,6 +205,31 @@ describe('cardioOf', () => {
       title: 'Livre',
       detail: ['Dia livre: só os passos.'],
     })
+  })
+})
+
+describe('runRowOf', () => {
+  it('finds the 9.6 row by phase, and by date in the Bulk', () => {
+    expect(runRowOf('2026-12-06').label).toBe('Preparação')
+    expect(runRowOf('2027-03-28').label).toBe('Corte')
+    expect(runRowOf('2027-04-25').label).toBe('Manutenção')
+    expect(runRowOf('2027-05-30').label).toBe('Bulk, até 30 mai')
+    expect(runRowOf('2027-05-31').label).toBe('Bulk, 31 mai a 30 set')
+    expect(runRowOf('2027-09-30').label).toBe('Bulk, 31 mai a 30 set')
+    expect(runRowOf('2027-10-01').label).toBe('Bulk, depois de 30 set')
+    expect(runRowOf('2027-12-13').label).toBe('Festas')
+  })
+})
+
+describe('cardioTypeText', () => {
+  it('fills the zone 2 minutes of the phase and leaves the other texts alone', () => {
+    const light = pick(cardio.types, 0)
+    const zone2 = pick(cardio.types, 2)
+    expect(zone2.kind).toBe('zone2')
+    expect(cardioTypeText(zone2, phaseById('cut'))).toBe(
+      'Zona 2 · 30–40 min: caminhada inclinada na esteira (8–12%, 5–6 km/h) ou caminhada rápida na rua. De manhã cedo ou à noite, com banho em casa.',
+    )
+    expect(cardioTypeText(light, phaseById('cut'))).toBe(light.text)
   })
 })
 

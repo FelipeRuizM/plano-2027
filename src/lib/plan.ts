@@ -13,14 +13,17 @@ import {
 } from '../data/plan'
 import type {
   CardioKind,
+  CardioType,
   Deload,
   Phase,
   PhaseId,
+  RunRow,
   Workout,
   WorkoutId,
 } from '../data/plan'
 import { diffDays, mondayOf, pick, weekdayOf } from './dates'
 import type { ISODate, Weekday } from './dates'
+import { capitalize } from './format'
 
 /** The 9.1 phase of a date: Preparação before the cut, Festas after the last day. */
 export function phaseOf(date: ISODate): Phase {
@@ -114,12 +117,27 @@ export interface CardioPlan {
   detail: readonly string[]
 }
 
-const capitalize = (text: string) => text.charAt(0).toUpperCase() + text.slice(1)
-
-function cardioType(kind: 'light' | 'free' | 'zone2') {
+function cardioType(kind: CardioType['kind']): CardioType {
   const type = cardio.types.find((candidate) => candidate.kind === kind)
   if (!type) throw new RangeError(`No cardio type ${kind}`)
   return type
+}
+
+/** A 9.6 session text, with the zone 2 minutes of the phase filled in (D-20, D-35). */
+export function cardioTypeText(type: CardioType, phase: Phase): string {
+  return type.text.replace(ZONE2_MINUTES, phase.zone2)
+}
+
+/** The 9.6 Thursday and Saturday row of a date: by phase, and by date in the Bulk. */
+export function runRowOf(date: ISODate): RunRow {
+  const phase = phaseOf(date)
+  const row = cardio.run.find(
+    (candidate) =>
+      candidate.phase === phase.id &&
+      (candidate.until === null || date <= candidate.until),
+  )
+  if (!row) throw new RangeError(`No run row for ${date}`)
+  return row
 }
 
 /** The 9.6 cardio of a date, by weekday and phase. */
@@ -133,7 +151,7 @@ export function cardioOf(date: ISODate): CardioPlan {
   }
 
   if (kind === 'zone2') {
-    const text = cardioType(kind).text.replace(ZONE2_MINUTES, phase.zone2)
+    const text = cardioTypeText(cardioType(kind), phase)
     const split = text.indexOf(': ')
     return {
       kind,
@@ -143,12 +161,7 @@ export function cardioOf(date: ISODate): CardioPlan {
     }
   }
 
-  const row = cardio.run.find(
-    (candidate) =>
-      candidate.phase === phase.id &&
-      (candidate.until === null || date <= candidate.until),
-  )
-  if (!row) throw new RangeError(`No run row for ${date}`)
+  const row = runRowOf(date)
   const addition = kind === 'run' ? cardio.thursdayAddition : cardio.saturdayAddition
   const step = runWalkStep(date)
   if (step) {

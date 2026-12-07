@@ -13,7 +13,9 @@ import type { Labeled, Titled, WorkoutId } from './plan'
  */
 
 /** Where plan.ts may differ from the brief. Each change needs a decision (D-n). */
-const EXEMPTIONS: readonly { from: string; to: string; decision: string }[] = []
+const EXEMPTIONS: readonly { from: string; to: string; decision: string }[] = [
+  { from: '(seção 9.10)', to: '(veja Meus ingredientes)', decision: 'D-36' },
+]
 
 /** Sentences of section 9 that tell the developer what to do; they aren't data. */
 const DEV_NOTES = {

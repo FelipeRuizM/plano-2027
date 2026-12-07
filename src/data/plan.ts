@@ -685,7 +685,8 @@ export const cutMenu: { intro: string; meals: readonly Meal[] } = {
       items: [
         '200 g de arroz cozido',
         '150 g de feijão (1 concha cheia)',
-        '200 g de carne moída extra magra (peso cru), ou 150 g da lean, ou 130 g da medium (seção 9.10)',
+        // "(seção 9.10)" in the brief: the app doesn't number its sections (D-36).
+        '200 g de carne moída extra magra (peso cru), ou 150 g da lean, ou 130 g da medium (veja Meus ingredientes)',
         '200 g de brócolis (congelado serve)',
         '1 colher de chá de óleo no preparo',
       ],
