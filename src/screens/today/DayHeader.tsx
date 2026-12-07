@@ -31,6 +31,7 @@ export function DayHeader({
           atToday={isToday}
           onStep={(direction) => onPick(addDays(date, direction))}
           onToday={() => onPick(today)}
+          current={[formatLongDate(date), where].filter(Boolean).join(', ')}
         />
       </div>
 

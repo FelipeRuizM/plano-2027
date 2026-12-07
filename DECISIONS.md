@@ -213,7 +213,7 @@ chegam por importação, não contam.
 ## 2026-12-06: Fases 4 e 5
 
 O dono pediu as fases 4 e 5 de uma vez ("you can continue and finish phase 4 and 5 all at
-once"). D-41 a D-43 são leituras do brief feitas sem parar para perguntar e valem até o dono
+once"). D-41 a D-46 são leituras do brief feitas sem parar para perguntar e valem até o dono
 objetar.
 
 D-40: As fases 4 e 5 juntas mudam o "uma fase por vez, parar até o continua"? · parar entre
@@ -237,3 +237,20 @@ D-43: Como registrar no Progresso? · **data só até hoje; peso obrigatório; c
 mantém a que o dia já tinha, como na aba Hoje; um dia que já tem pesagem tem o peso trocado,
 e o formulário avisa antes.** A confirmação em dois toques (apagar e importar) expira em 5 s.
 Sem área de transferência (http na rede local), "Copiar" mostra o JSON para copiar à mão.
+
+D-44: Que ícones o manifesto lista, e como gerar os PNGs sem dependência nova? · um maskable
+separado / o mesmo desenho · **192 e 512 como "any", e o mesmo 512 também como "maskable":
+a linha fica dentro do círculo de 40% que um ícone maskable preserva, e o fundo vai até a
+borda.** `scripts/icons.mjs` (`npm run icons`) escreve o `icon.svg` e desenha os PNGs com o
+`zlib` do Node, a partir da mesma linha. Os arquivos gerados entram no repo.
+
+D-45: Como rodar o Lighthouse sem dependência nova? · instalar como devDependency / rodar com
+`npx` · **`npx -y lighthouse@13.7.0` na hora, fora do `package.json`, contra o `vite preview`
+e contra o site no ar, no Edge sem janela (não há Chrome na máquina).** Mobile, as 4
+categorias (a de PWA saiu do Lighthouse na versão 12).
+
+D-46: O que mais entra em acessibilidade, além de labels, foco e contraste? · **o título da
+página diz a aba aberta ("Semana · Plano 2027"); as setas ‹ › anunciam o dia ou a semana
+para leitores de tela; o ‹ Hoje › é um grupo, não mais um `nav`.** No `index.html`, o
+`mobile-web-app-capable` vai junto do `apple-mobile-web-app-capable`, que o Chrome dá como
+obsoleto sozinho.

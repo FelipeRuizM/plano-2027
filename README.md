@@ -15,6 +15,7 @@ npm run dev -- --host    # para abrir no celular pela rede local
 ```
 
 Antes de cada commit: `npm run typecheck && npm run lint && npm test && npm run build`.
+Os ícones de `public/` saem de `npm run icons`.
 Cada push na `main` publica no GitHub Pages.
 
 ## Documentos

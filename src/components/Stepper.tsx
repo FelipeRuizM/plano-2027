@@ -1,6 +1,9 @@
 const ARROW = 'grid size-11 place-items-center font-mono text-xl text-ink-1'
 
-/** ‹ Hoje ›: one step back or forward, and back to today (CLAUDE.md §6). */
+/**
+ * ‹ Hoje ›: one step back or forward, and back to today (CLAUDE.md §6). Each step is
+ * announced to screen readers, since the heading it changes is elsewhere.
+ */
 export function Stepper({
   name,
   previous,
@@ -8,6 +11,7 @@ export function Stepper({
   atToday,
   onStep,
   onToday,
+  current,
 }: {
   /** What the arrows move through, for screen readers: "Dias", "Semanas". */
   name: string
@@ -16,9 +20,11 @@ export function Stepper({
   atToday: boolean
   onStep: (direction: -1 | 1) => void
   onToday: () => void
+  /** Where the steps have led, read out after each one: "Segunda, 7 de dezembro". */
+  current: string
 }) {
   return (
-    <nav aria-label={name} className="-mr-3 flex items-center">
+    <div role="group" aria-label={name} className="-mr-3 flex items-center">
       <button
         type="button"
         aria-label={previous}
@@ -43,6 +49,9 @@ export function Stepper({
       >
         ›
       </button>
-    </nav>
+      <p aria-live="polite" className="sr-only">
+        {current}
+      </p>
+    </div>
   )
 }

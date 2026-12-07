@@ -7,8 +7,9 @@ As fases da seção 8 do brief, em ordem. A spec está no `CLAUDE.md`; as decis�
 subir o `APP_VERSION` se houver deploy → commit (conventional commits) → relatório com o que
 mudou e a versão → **parar até o "continua"**.
 
-**Status (2026-12-06):** Fase 4 concluída, v0.5 no ar em
-https://feliperuizm.github.io/plano-2027/. Fase 5 em andamento, no mesmo pedido (D-40).
+**Status (2026-12-06):** Fase 5 concluída, v1.0 no ar em
+https://feliperuizm.github.io/plano-2027/. As fases 4 e 5 vieram num pedido só (D-40). O que
+resta é o backlog.
 
 ---
 
@@ -55,11 +56,11 @@ https://feliperuizm.github.io/plano-2027/. Fase 5 em andamento, no mesmo pedido 
   - [x] Backup: copiar, baixar e importar
   - [x] Prints em 393 × 852 (Edge sem janela, como nas fases 2 e 3)
 
-- [ ] **Fase 5: acabamento** (v1.0)
-  - [ ] PWA: manifest, tags `<meta>` do `index.html` (o `viewport-fit=cover` já entrou na Fase 2, com a barra de abas), `icon.svg` e PNGs gerados por script em `scripts/`
-  - [ ] Acessibilidade: labels, foco, contraste
-  - [ ] Lighthouse mobile ≥ 90 em todas as categorias
-  - [ ] Deploy da 1.0
+- [x] **Fase 5: acabamento** (v1.0)
+  - [x] PWA: manifest, tags `<meta>` do `index.html` (o `viewport-fit=cover` já entrou na Fase 2, com a barra de abas), `icon.svg` e PNGs gerados por `scripts/icons.mjs` (D-44)
+  - [x] Acessibilidade: labels, foco, contraste, título por aba e anúncio das setas (D-46)
+  - [x] Lighthouse mobile ≥ 90 em todas as categorias (D-45)
+  - [x] Deploy da 1.0
 
 ---
 

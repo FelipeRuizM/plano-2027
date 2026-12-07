@@ -82,7 +82,7 @@ as configs.
 - `.oxlintrc.json`: plugins `react`, `typescript`, `oxc`; `react/rules-of-hooks: "error"`;
   `react/only-export-components: ["warn", { "allowConstantExport": true }]`.
 - Scripts: `dev`, `build` (`tsc -b && vite build`), `preview`, `typecheck` (`tsc -b`),
-  `lint` (`oxlint`), `test` (`vitest run`), `format`.
+  `lint` (`oxlint`), `test` (`vitest run`), `format` e `icons` (`node scripts/icons.mjs`, D-44).
 - `.github/workflows/deploy.yml`: push na `main` + `workflow_dispatch`; `concurrency: pages`
   sem cancelar; permissões `contents: read`, `pages: write`, `id-token: write`. Job `build`:
   `actions/checkout@v4`, `actions/setup-node@v4` (Node 22, cache npm), `npm ci`, typecheck,
@@ -305,11 +305,15 @@ Detalhes na seção 6 do brief. Resumo:
 - `public/manifest.webmanifest`: name "Plano 2027", `display: standalone`,
   `start_url: "./#hoje"`, `scope: "./"`, cores `#0c0c0f`, ícones 192 e 512 (um deles
   `maskable`). Mais `apple-touch-icon.png` (180) e `icon.svg`: uma linha no acento que desce e
-  depois sobe, sobre o fundo. Os PNGs saem de um script em `scripts/`.
-- `index.html`: `lang="pt-BR"`, `viewport-fit=cover`, `apple-mobile-web-app-capable`,
+  depois sobe, sobre o fundo. Os PNGs saem de `scripts/icons.mjs`, sem dependência; o 512
+  é "any" e "maskable" ao mesmo tempo (D-44).
+- `index.html`: `lang="pt-BR"`, `viewport-fit=cover`, `apple-mobile-web-app-capable` (com o
+  `mobile-web-app-capable`, D-46),
   `apple-mobile-web-app-status-bar-style=black-translucent`, `theme-color`; caminhos com
   `%BASE_URL%`.
 - Sem service worker na v1 (está no backlog do `PLAN.md`).
+- Lighthouse mobile ≥ 90 nas 4 categorias, rodado com `npx` e sem entrar no `package.json`
+  (D-45). O título da página diz a aba aberta (D-46).
 
 ---
 
@@ -334,7 +338,7 @@ Detalhes na seção 6 do brief. Resumo:
 | `src/screens/`                 | Uma pasta ou arquivo por aba                                            |
 | `src/data/plan.test.ts`        | Fidelidade do `plan.ts` à seção 9 do brief (D-28)                       |
 | `src/version.ts`               | `APP_VERSION`                                                           |
-| `scripts/`                     | Geração dos ícones PNG                                                  |
+| `scripts/icons.mjs`            | Gera o `icon.svg` e os PNGs (D-44)                                      |
 | `public/manifest.webmanifest`  | Manifesto do PWA                                                        |
 | `.github/workflows/deploy.yml` | Build e deploy no GitHub Pages                                          |
 | `CLAUDE_CODE_PROMPT.md`        | O brief original (histórico, não editar)                                |

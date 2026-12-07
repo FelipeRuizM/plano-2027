@@ -93,6 +93,7 @@ export function WeekScreen({ today }: { today: ISODate }) {
             atToday={isThisWeek}
             onStep={(direction) => show(addDays(monday, 7 * direction))}
             onToday={() => show(thisWeek)}
+            current={`${formatWeekRange(monday)}, ${relativeWeek(monday, today)}`}
           />
         </div>
 

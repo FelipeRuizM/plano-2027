@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { StorageNotice } from './components/StorageNotice'
 import { TabBar } from './components/TabBar'
+import { TABS } from './lib/tabs'
 import { DietScreen } from './screens/diet/DietScreen'
 import { ProgressScreen } from './screens/progress/ProgressScreen'
 import { TodayScreen } from './screens/today/TodayScreen'
@@ -15,9 +16,11 @@ export function App() {
   const tab = useTab()
   const today = useToday()
 
-  // Every tab opens at its top.
+  // Every tab opens at its top, and the browser title names it.
   useEffect(() => {
     window.scrollTo(0, 0)
+    const label = TABS.find(({ id }) => id === tab)?.label
+    document.title = label ? `${label} · Plano 2027` : 'Plano 2027'
   }, [tab])
 
   return (

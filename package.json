@@ -11,7 +11,8 @@
     "typecheck": "tsc -b",
     "lint": "oxlint",
     "test": "vitest run",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "icons": "node scripts/icons.mjs"
   },
   "dependencies": {
     "@fontsource/ibm-plex-mono": "^5.3.2",
